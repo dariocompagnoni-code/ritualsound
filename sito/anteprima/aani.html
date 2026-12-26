@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Anteprima: Project Aañi, Unione dei Mondi – Ritual Sound</title>
+<link rel="icon" href="../media/logo-160.png">
+<link rel="stylesheet" href="style.css?v=a4932afc">
+<style>
+/* Project Aañi: colori, scritta e foto dal press kit "Union of Worlds" (salvia, nero, scrittura a mano) */
+.live{--leaf:#a9c26a;--night:#0b0d08;--bronze:#c9cd9f;--bronze2:#a3a77a;--paper:#a3a77a;--paper2:#a3a77a;--ink:#12140b;--soft:#1f2214;--clay:#2c3117;--line:rgba(18,20,11,.35);background:#0b0d08}
+.live h1,.live h2,.live h3,.live .nexth,.live .gigs b,.live .ev .w{font-family:'Architects Daughter','Jost',sans-serif;letter-spacing:-.01em}
+.live h2,.live h3,.live .nexth,.live .gigs b,.live .ev .w,.live .motto,.frase p{text-transform:uppercase}
+.live h2{font-size:clamp(31px,4.4vw,50px);line-height:1.15}
+.live h3{font-size:24px;line-height:1.25}
+.live .gigs b{font-size:22px}.live .ev .w{font-size:19px}
+.live .dark::before{display:none}
+.live .btn:hover{background:#e2e5bf}
+.live .btn.ghost:hover,.live .btn.tg:hover{color:#12140b;background:#c9cd9f}
+.live .intro::before,.live .videos>div::before{filter:hue-rotate(38deg) saturate(.8)}
+.live .film{aspect-ratio:3/4}
+.live .film .foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;display:block}
+.live .film h1{position:absolute;right:6%;bottom:9%;width:62%;margin:0;line-height:0}
+.live .film h1 img{width:100%;height:auto;filter:drop-shadow(0 2px 14px rgba(0,0,0,.55))}
+.live .motto{font:400 clamp(24px,2.7vw,36px)/1.38 'Architects Daughter','Jost',sans-serif;margin:0;text-wrap:balance}
+.live .intro::before{bottom:0}
+.live .drop{background:#14170d;border-color:rgba(201,205,159,.4)}
+.live .ev .cal b{font-family:'Architects Daughter',sans-serif}
+.live #ospita .btn{background:#12140b;color:#eef0d2}
+.live #ospita .btn:hover{background:#2c3117}
+.chi p{max-width:36em}
+.chi .visione{margin-top:1.6em}
+.chi figure,.artista figure{margin:0}
+.chi figure img{width:100%;height:auto;display:block;border-radius:6px}
+.unici{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:34px 44px;margin-top:clamp(44px,6vw,72px)}
+.unici div{border-top:1px solid rgba(201,205,159,.4);padding-top:18px}
+.unici h3{color:var(--bronze);margin-bottom:.5em}
+.unici p{margin:0;color:#cfcfbf}
+.frase{padding-block:clamp(44px,6vw,76px)}
+.frase p{font:400 clamp(23px,3.1vw,36px)/1.45 'Architects Daughter','Jost',sans-serif;margin:0 auto;max-width:24em;text-wrap:balance}
+.artista{display:grid;gap:26px clamp(28px,5vw,64px);align-items:center;margin-top:44px}
+.artista img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:6px;display:block}
+@media(min-width:760px){.artista{grid-template-columns:minmax(0,340px) minmax(0,1fr)}.artista.destra{grid-template-columns:minmax(0,1fr) minmax(0,340px)}.artista.destra figure{order:2}}
+.artista .ruoli{color:var(--bronze);margin:0 0 .8em}
+.artista p{max-width:34em;color:#dcdccb}
+.artista .link a{color:var(--bronze);display:inline-flex;align-items:center;min-height:44px;margin-right:20px}
+.live #ospita .btn.vuoto{background:transparent;color:#12140b;border:1px solid #12140b}
+.live #ospita .btn.vuoto:hover{background:#12140b;color:#eef0d2}
+.scheda{width:min(760px,calc(100vw - 24px));max-height:calc(100dvh - 24px);margin:auto;padding:0;border:0;border-radius:10px;background:#eef0dc;color:#12140b;overflow:hidden}
+.scheda.larga{width:min(940px,calc(100vw - 24px))}
+.scheda[open]{display:flex;flex-direction:column}
+.scheda::backdrop{background:rgba(5,6,3,.78)}
+.scheda .testa{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 14px 14px clamp(18px,4vw,34px);background:#a3a77a}
+.scheda .testa h2{margin:0;font-size:clamp(26px,3.4vw,34px)}
+.scheda .chiudi{width:46px;height:46px;display:grid;place-items:center;border:0;border-radius:50%;background:transparent;color:inherit;cursor:pointer}
+.scheda .chiudi:hover{background:rgba(18,20,11,.12)}
+.scheda .chiudi svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.scheda .corpo{overflow:auto;overscroll-behavior:contain;padding:20px clamp(18px,4vw,34px) 30px}
+.scheda h3{font-size:20px;margin:22px 0 4px}
+.scheda p{margin:0;max-width:40em}
+.scheda ul{margin:0;padding-left:1.1em}
+.scheda li+li{margin-top:6px}
+.lingue{display:flex;gap:8px}
+.lingue button{min-height:44px;padding:0 18px;border:1px solid #12140b;border-radius:999px;background:transparent;color:inherit;font:400 15px/1 'Jost',sans-serif;cursor:pointer}
+.lingue button[aria-pressed=true]{background:#12140b;color:#eef0dc}
+.scheda .fine{margin-top:28px}
+.pianta{overflow-x:auto;background:#fff;border-radius:6px}
+.pianta img{display:block;width:100%;min-width:560px;height:auto}
+.scheda .lato{display:none;font-size:15px;margin-top:8px}
+@media(max-width:640px){.scheda .lato{display:block}}
+.canali{list-style:none;margin:8px 0 0;padding:0!important;max-width:560px}
+.canali li{display:grid;grid-template-columns:30px 1fr auto;gap:10px;align-items:baseline;padding:9px 0;margin:0!important;border-bottom:1px solid rgba(18,20,11,.22)}
+.canali b{font:400 19px/1 'Architects Daughter',sans-serif}
+.canali i{font-style:normal;color:#474b33}
+@media(min-width:760px){.live .videos{grid-template-columns:1fr 1fr}.live .videos>div:last-child:nth-child(odd){grid-column:1/-1;width:calc(50% - 11px);margin-inline:auto}}
+.videos>div:nth-child(4)::before{background-position:26% calc(100% + 38px),72% calc(100% - 112px),40% calc(100% - 262px),80% calc(100% - 412px)}
+.live #ospita .acts{margin-top:28px}
+.crediti{font-size:14px;color:#a9aa97;margin:44px 0 0}
+.live footer{background:linear-gradient(rgba(11,13,8,.72),rgba(11,13,8,.5)),url(../media/live/aani-acqua.jpg) center/cover}
+.live .who{margin:0;color:var(--bronze);font-size:17px}
+.live .events{margin-bottom:20px}
+.live .hero .ev{grid-template-columns:52px minmax(0,1fr) auto}
+@media(min-width:561px){.live .hero .ev .btn{grid-column:3}}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+@media(min-width:640px){.live .three{grid-template-columns:1fr 1fr}}
+@media(min-width:1180px){.live .three{grid-template-columns:repeat(4,1fr)}}
+.plant{margin:36px 0 0}
+.plant canvas{display:block;width:100%;height:clamp(230px,30vw,340px)}
+.plant figcaption{display:flex;justify-content:space-between;gap:16px;color:#bfb09a;font-size:15px;margin-top:6px}
+.live .txt{color:#cdbfa8;max-width:38em}
+.duo div+div{margin-top:28px}
+.duo h3{margin-bottom:.3em}
+.duo p{color:var(--soft);margin:0}
+.duo .photo{aspect-ratio:2;min-height:0;height:auto}
+.gigs{list-style:none;margin:30px 0 0;padding:0;border-top:1px solid rgba(241,231,214,.16)}
+.gigs li{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);gap:2px 28px;align-items:baseline;padding:16px 0;border-bottom:1px solid rgba(241,231,214,.16)}
+.gigs span{color:var(--bronze);font-size:16px}
+.gigs b{font:400 25px/1.2 'Rozha One',serif}
+@media(max-width:560px){.gigs li{grid-template-columns:1fr}}
+@media(min-width:900px){.hero .nav{justify-content:flex-end}}
+</style>
+</head>
+<body class="live">
+<header class="hero" id="top">
+  <div class="film"><img class="foto" src="../media/live/aani-copertina.jpg" alt="Dario e Zigola suonano i flauti seduti su un tronco sospeso sopra un ruscello, nel bosco">
+    <h1><img src="../media/live/aani-scritta.svg" width="710" height="370" alt="Aañi, Union of Worlds"></h1></div>
+  <div class="intro">
+    <div class="top">
+      <nav class="nav" aria-label="Sezioni del sito">
+        <div class="navitem">
+          <a href="index.html">Bagni sonori</a>
+          <button class="dropbtn" id="dropBtn" type="button" aria-expanded="false" aria-controls="drop" aria-label="Mostra le pagine di Bagni sonori"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="drop" id="drop" hidden>
+            <a href="index.html" class="droptop"><b>Bagni sonori</b><span>La pagina principale e le prossime date</span></a>
+            <a href="chi.html"><b>Chi conduce</b><span>Dario Compagnoni</span></a>
+            <a href="sessioni.html"><b>Sessioni individuali</b><span>Un viaggio sonoro tutto per te</span></a>
+            <a href="onde.html"><b>Il suono e il cervello</b><span>Le onde cerebrali e il viaggio sonoro</span></a>
+            <a href="ruota.html"><b>Celebrare</b><span>Il valore dei momenti speciali</span></a>
+            <a href="strumenti.html"><b>Gli strumenti</b><span>Tocca e ascolta Gong, tamburo, fujara…</span></a>
+            <a href="archivio.html"><b>Archivio</b><span>Gli incontri passati: volantini, foto, video</span></a>
+          </div>
+        </div>
+        <div class="navitem">
+          <a href="live.html" aria-current="page">Live set</a>
+          <button class="dropbtn" type="button" aria-expanded="false" aria-controls="dropLive" aria-label="Mostra le pagine di Live set"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="drop" id="dropLive" hidden>
+            <a href="live.html" class="droptop"><b>Live set</b><span>Tutti i progetti dal vivo</span></a>
+            <a href="aani.html" aria-current="page"><b>Project Aañi</b><span>Voce, Gong, elettronica e musica delle piante</span></a>
+            <a href="apura.html"><b>Apura Tribal Vibes</b><span>Archivio dei live, 2023–2025</span></a>
+          </div>
+        </div>
+        <a href="index.html#streaming">Streaming</a>
+      </nav>
+    </div>
+    <p class="motto">Un viaggio sonoro immersivo nella connessione tra natura, spirito e creatività umana.</p>
+    <p class="who">Zigola Pioppo e Dario Compagnoni</p>
+    <div class="next" id="date">
+      <p class="nexth">Prossimi live</p>
+      <div class="events">
+        <article class="ev"><div class="cal"><b>23</b><span>apr</span></div><div class="info"><span class="tag">Dal 23 al 26 aprile 2027 · Het Verborgen Lied</span><span class="w">Landgoed Bleijendijk</span><span class="t">Vught, Paesi Bassi</span></div><a class="btn" href="https://voiceandplantmusic.com/events">Dettagli</a></article>
+      </div>
+      <div class="acts"><a class="btn" href="#video">Guarda e ascolta</a><a class="btn ghost" href="#ospita">Porta Aañi da te</a></div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="band chi" style="background:var(--paper2)">
+  <div class="wrap split">
+    <div>
+      <h2>Chi è Aañi</h2>
+      <p>Aañi è l'incontro tra suono e anima. Un duo italo-olandese che unisce strumenti antichi, risonanze vocali, comunicazione con le piante, ingegneria del suono e beats contemporanei, creando paesaggi musicali multidimensionali che guidano l'ascoltatore in nuove realtà vibrazionali.</p>
+      <h3 class="visione">Union of Worlds nasce da una visione</h3>
+      <p style="margin-top:.6em">Nei nostri sogni siamo connessi a una nuova realtà in cui i mondi sono uniti: i regni delle piante, degli spiriti della natura, degli animali e degli esseri umani. Attraverso la musica e la vibrazione incontriamo la nostra famiglia d'anima e co-creiamo gioia, bellezza e armonia.</p>
+    </div>
+    <figure><img src="../media/live/aani-gong.jpg" width="600" height="792" alt="Zigola e Dario sulla riva di un fiume attorno a un grande Gong: Dario lo suona, Zigola alza le braccia" loading="lazy"></figure>
+  </div>
+</section>
+
+<section class="band dark">
+  <div class="wrap">
+    <p class="kick">Cosa rende Aañi unico</p>
+    <h2>La musica delle piante</h2>
+    <p class="txt" style="color:#dcdccb">Grazie alla tecnologia Music of the Plants, Aañi traduce i bio-segnali delle piante in suoni, dando vita a una collaborazione in tempo reale con il mondo naturale.</p>
+    <figure class="plant">
+      <canvas id="plant" role="img" aria-label="Disegno animato: il segnale parte da una foglia e si trasforma in note"></canvas>
+      <figcaption><span>Il segnale della pianta</span><span style="text-align:right">diventa nota</span></figcaption>
+    </figure>
+    <div class="unici">
+      <div><h3>Strumenti organici e beat elettronici</h3><p>Dai toni profondi e ariosi della fujara alle pulsazioni energizzanti create da Dario, ingegnere del suono e percussionista, nascono set vibranti che intrecciano frequenze elettroniche e naturali.</p></div>
+      <div><h3>Medicina della voce</h3><p>La voce diventa uno strumento sacro, guidato intuitivamente per allinearsi al campo energetico di ogni spazio e di ogni ascoltatore.</p></div>
+      <div><h3>Melodie canalizzate dalla natura</h3><p>Zigola è specializzata nella comunicazione con la natura e utilizza i suoi insegnamenti e le sue capacità medianiche per canalizzare melodie provenienti dal mondo naturale.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band center frase" style="background:var(--paper2)">
+  <div class="wrap"><p>Le performance di Aañi non sono semplici concerti: sono rituali, viaggi e attivazioni.</p></div>
+</section>
+
+<section class="band dark" id="artisti">
+  <div class="wrap">
+    <h2>Gli artisti</h2>
+    <div class="artista">
+      <figure><img src="../media/live/aani-flauto.jpg" alt="Una mano sui fori di un flauto di legno, in controluce" loading="lazy"></figure>
+      <div><h3>Zigola Pioppo</h3>
+        <p class="ruoli">Voce, duclar, integrazione della musica delle piante</p>
+        <p>Con un background nel jazz e nella guarigione attraverso il suono, la voce di Zigola porta con sé saggezza ancestrale e chiarezza emotiva. Comunica direttamente con il regno vegetale attraverso la musica, diventando un canale per l'invisibile.</p>
+        <p class="link"><a href="https://www.facebook.com/zigolasings">Facebook</a><a href="https://www.instagram.com/zigolasings">Instagram</a></p></div>
+    </div>
+    <div class="artista destra">
+      <figure><img src="../media/live/aani-tamburo.jpg" alt="Uno strumento rotondo suonato in controluce, con il sole che spunta dal bordo" loading="lazy"></figure>
+      <div><h3>Dario Compagnoni</h3>
+        <p class="ruoli">Percussioni, fujara, ingegneria del suono</p>
+        <p>Dario è un esploratore del suono, con radici nel ritmo e una passione per le frequenze. La sua maestria sia negli strumenti tradizionali che nell'artigianato tecnico del suono crea un ponte tra l'antico e il moderno.</p>
+        <p class="link"><a href="chi.html">Chi è Dario</a><a href="index.html">I bagni sonori</a></p></div>
+    </div>
+    <p class="crediti">Foto: Ghiandaia, Paulien de Gaaij</p>
+  </div>
+</section>
+
+<section class="band dark" id="video" style="padding-top:0">
+  <div class="wrap">
+    <p class="kick">Guarda e ascolta</p>
+    <h2>Un assaggio di Aañi</h2>
+    <div class="videos">
+      <div>
+        <a class="yt" href="https://youtu.be/uoTxZwE37rI" aria-label="Guarda su YouTube: Umani e piante in concerto">
+          <img src="../media/live/video-concerto.jpg" alt="Aañi in concerto" loading="lazy">
+          <span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></span>
+        </a>
+        <p class="vcap">Umani e piante in concerto<span>Il live set su YouTube · 25 minuti</span></p>
+      </div>
+      <div>
+        <a class="yt" href="https://youtu.be/pWoYkYPkV1k" aria-label="Guarda su YouTube: A Sound Bridge to the Living Forest">
+          <img src="../media/live/video-foresta.jpg" alt="Aañi, A Sound Bridge to the Living Forest" loading="lazy">
+          <span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></span>
+        </a>
+        <p class="vcap">A Sound Bridge to the Living Forest<span>Su YouTube · 4 minuti</span></p>
+      </div>
+      <div>
+        <a class="yt" href="https://youtu.be/oEjik9dgUvs" aria-label="Guarda su YouTube: Lago">
+          <img src="../media/live/video-lago.jpg" alt="Aañi, Lago" loading="lazy">
+          <span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></span>
+        </a>
+        <p class="vcap">Lago<span>Su YouTube · 3 minuti</span></p>
+      </div>
+      <div>
+        <a class="yt" href="https://youtu.be/KREt4QTZH-8" aria-label="Guarda su YouTube: Diamantel">
+          <img src="../media/live/video-diamantel.jpg" alt="Aañi, Diamantel" loading="lazy">
+          <span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></span>
+        </a>
+        <p class="vcap">Diamantel<span>Su YouTube · 8 minuti</span></p>
+      </div>
+      <div>
+        <a class="yt" href="https://youtube.com/shorts/QwB2epQBrJs" aria-label="Guarda su YouTube: Arrival, Aañi dal vivo a Bosco Bee">
+          <img src="../media/live/video-arrival.jpg" alt="Aañi dal vivo tra gli alberi a Bosco Bee, con i Gong e la pianta" loading="lazy">
+          <span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></span>
+        </a>
+        <p class="vcap">Arrival<span>Dal vivo a Bosco Bee, 30 maggio 2026 · reel su YouTube</span></p>
+      </div>
+      <div>
+        <a class="yt" href="https://youtu.be/DALU6FPH7e8" aria-label="Guarda su YouTube: Aañi dal vivo al Teatro Trieste 34">
+          <img src="../media/live/video-teatro.jpg" alt="Aañi sul palco del Teatro Trieste 34, tra le foglie e il Gong" loading="lazy">
+          <span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></span>
+        </a>
+        <p class="vcap">Teatro Trieste 34, Piacenza<span>Dal vivo, 29 maggio 2026 · quasi 4 minuti su YouTube</span></p>
+      </div>
+    </div>
+    <p style="margin-top:22px;display:flex;flex-wrap:wrap;gap:12px"><a class="btn ghost" href="https://www.youtube.com/@projectaani">Tutti i video di Aañi</a><a class="btn ghost" href="https://voiceandplantmusic.com/projectaani">Aañi sul sito di Zigola</a></p>
+  </div>
+</section>
+
+<section class="band dark" style="padding-top:0">
+  <div class="wrap">
+    <p class="kick">Dove abbiamo suonato</p>
+    <h2>I live del 2026</h2>
+    <ul class="gigs">
+      <li><span>4 ottobre</span><b>Live nella yurta</b></li>
+      <li><span>13 settembre</span><b>Lago di Meugliano, Valchiusa (TO)</b></li>
+      <li><span>28 agosto</span><b>Damanhur Fest</b></li>
+      <li><span>30 maggio</span><b>Bosco Bee</b></li>
+      <li><span>29 maggio</span><b>Teatro Trieste 34, Piacenza</b></li>
+      <li><span>23 maggio</span><b>Eleeda, Alice Superiore (TO)</b></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band" id="ospita" style="background:var(--paper2)">
+  <div class="wrap">
+    <p class="kick">Per chi organizza</p>
+    <h2>Porta Aañi nel tuo spazio</h2>
+    <p style="max-width:40em">Un teatro, un festival, una sala, un luogo immerso nella natura. Raccontami il posto che hai in mente e vediamo insieme come farlo risuonare.</p>
+    <div class="acts"><a class="btn" href="https://wa.me/393290065098?text=Ciao%20Dario%2C%20vorrei%20ospitare%20un%20live%20set%20di%20Aa%C3%B1i">Proponimi una data</a><button class="btn vuoto" type="button" data-apri="rider">Tech rider</button><button class="btn vuoto" type="button" data-apri="plan">Stage plan</button></div>
+  </div>
+</section>
+</main>
+
+<footer class="band dark center" id="contatti">
+  <div class="wrap" style="max-width:760px">
+    <h2>Ci vediamo al prossimo live</h2>
+    <div class="msgbtns">
+      <a class="btn" href="https://wa.me/393290065098?text=Ciao%20Dario%2C%20vorrei%20informazioni%20sui%20live%20set%20di%20Aa%C3%B1i">Scrivimi su WhatsApp</a>
+      <a class="btn tg" href="https://t.me/+393290065098">Scrivimi su Telegram</a>
+    </div>
+    <p class="contact"><a href="mailto:unionofworlds@gmail.com"><svg class="mail" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.5 6.5l8.5 7 8.5-7"/></svg>unionofworlds@gmail.com</a></p>
+    <div class="social">
+      <a href="https://www.youtube.com/@projectaani"><img src="../media/ico-yt.png" alt="" width="44" height="44"><span>YouTube del duo<b>@projectaani</b></span></a>
+    </div>
+    <div class="foot"><a href="index.html">Bagni sonori</a><a href="live.html">Live set</a><a href="index.html#streaming">Streaming</a><a href="privacy.html">Privacy</a><span style="display:flex;align-items:center;min-height:44px">ritualsound.it</span></div>
+  </div>
+</footer>
+
+<dialog class="scheda" id="rider" aria-labelledby="riderT">
+  <div class="testa"><h2 id="riderT">Tech rider</h2><button class="chiudi" type="button" aria-label="Chiudi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+  <div class="corpo">
+    <div class="lingue"><button type="button" data-lang="it" aria-pressed="true">Italiano</button><button type="button" data-lang="en" aria-pressed="false">English</button></div>
+    <div data-testo="it">
+      <h3>Lo spettacolo</h3>
+      <p>Due musicisti e quattro piante che suonano, per circa un'ora.</p>
+      <h3>Palco</h3>
+      <p>Minimo 4 × 3 metri.</p>
+      <h3>Impianto audio</h3>
+      <p>Un impianto di buona qualità (D&amp;B Audiotechnik, L-Acoustics, Nexo, Martin), adeguato allo spazio e al pubblico previsto, e un fonico di sala.</p>
+      <h3>Monitor</h3>
+      <p>Quattro mandate ausiliarie: due monitor da palco e due linee XLR per gli in-ear. Gli in-ear li portiamo e li gestiamo noi. I microfoni sono nella lista canali; servono tre aste a giraffa.</p>
+      <h3>Backline</h3>
+      <ul><li>Due tavoli da 80 × 50 cm con supporto da tastiera.</li><li>Un supporto con due Gong: sopra il più grande, almeno 80 cm di diametro (per esempio Paiste Planetary Saturno o Symphonic), sotto il più piccolo, almeno 60 cm (per esempio Paiste Planetary Venere o Symphonic).</li><li>Due battenti da Gong Paiste M4, o adatti alla misura dei Gong.</li></ul>
+      <h3>Corrente</h3>
+      <p>Due punti corrente a 220&nbsp;V, ciascuno con quattro prese europee.</p>
+      <h3>Luci</h3>
+      <p>Controluce colorato uniforme, almeno due luci frontali sui musicisti, un faro sulla postazione dei Gong e altri quattro sulle quattro piante. Una macchina del fumo.</p>
+      <h3>Piante</h3>
+      <p>Ci servono tre piante sul palco: fanno parte della performance. Misuriamo i loro bio-segnali e li traduciamo in note musicali. Devono avere foglie a cui attaccare le nostre clip. Le succulente non sempre funzionano; quasi tutte le piante da appartamento sono ottime musiciste.</p>
+    </div>
+    <div data-testo="en" lang="en" hidden>
+      <h3>The show</h3>
+      <p>Two musicians on stage and four playing plants, for about an hour.</p>
+      <h3>Stage size</h3>
+      <p>Minimum 4 × 3 m.</p>
+      <h3>P.A.</h3>
+      <p>A good-quality sound system (D&amp;B Audiotechnik, L-Acoustics, Nexo, Martin) sized for the space and expected audience, and a FOH sound engineer.</p>
+      <h3>Stage monitoring</h3>
+      <p>Four aux returns, including two stage monitors and two XLR lines for IEM. We bring and manage our in-ear monitoring. Refer to the channel list for the required microphones; three boom mic stands are necessary.</p>
+      <h3>Backline</h3>
+      <ul><li>Two tables, 80 × 50 cm, with keyboard stand.</li><li>A Gong stand with two Gongs: the bigger one on top, minimum 80 cm diameter (e.g. Paiste Planetary Saturn or Symphonic), the smaller one below, minimum 60 cm (e.g. Paiste Planetary Venus or Symphonic).</li><li>Two Gong mallets, Paiste M4 or according to the size of the Gongs.</li></ul>
+      <h3>Power</h3>
+      <p>Two power points at 220&nbsp;V, each with four European sockets.</p>
+      <h3>Lights</h3>
+      <p>Uniform coloured backlighting with at least two front lights on the musicians, a spotlight on the Gong position and four more spots on the four playing plants. A smoke machine.</p>
+      <h3>Plants</h3>
+      <p>We need three plants on stage: they are part of the performance. We measure their bio-signals, which we translate into musical notes. The plants should have leaves for the clips we use. Succulents don't always work. Most houseplants make good musicians.</p>
+    </div>
+    <p class="fine"><button class="btn" type="button" data-apri="plan">Stage plan</button></p>
+  </div>
+</dialog>
+
+<dialog class="scheda larga" id="plan" aria-labelledby="planT">
+  <div class="testa"><h2 id="planT">Stage plan</h2><button class="chiudi" type="button" aria-label="Chiudi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+  <div class="corpo">
+    <div class="pianta" tabindex="0"><img src="../media/live/aani-stage-plan.jpg" width="1260" height="960" alt="Pianta del palco 4 per 3 metri: Zigola a sinistra e Dario a destra, ciascuno al proprio tavolo; dietro Dario i due Gong, a sinistra le piante, davanti due monitor e le casse ai lati"></div>
+    <p class="lato">Scorri di lato per vedere tutto il palco.</p>
+    <h3>Lista canali</h3>
+    <ol class="canali"><li><b>1</b><span>Voce</span><i>Shure Beta 58</i></li><li><b>2</b><span>Flauto</span><i>Shure SM58</i></li><li><b>3</b><span>Percussioni, clip</span><i>Shure Beta 98</i></li><li><b>4</b><span>Flauto, clip</span><i>Shure Beta 98</i></li><li><b>5</b><span>Gong</span><i>KM 184</i></li><li><b>6</b><span>Libero</span><i></i></li><li><b>7</b><span>Scheda audio L</span><i>D.I.</i></li><li><b>8</b><span>Scheda audio R</span><i>D.I.</i></li></ol>
+    <p class="fine"><button class="btn" type="button" data-apri="rider">Tech rider</button></p>
+  </div>
+</dialog>
+
+
+<script>
+{
+  /* il segnale esce dalla foglia, irregolare, e verso destra si raccoglie in note su cinque altezze */
+  const c=document.getElementById('plant'),x=c.getContext('2d');
+  const still=window.matchMedia('(prefers-reduced-motion: reduce)');
+  let W=0,H=0,raf=0,seen=false;
+  const sig=u=>Math.sin(u*2.1)*.5+Math.sin(u*5.3+1)*.28+Math.sin(u*11.7+2)*.16+Math.sin(u*23.1)*.08;
+  const size=()=>{const r=Math.min(2,window.devicePixelRatio||1);W=c.clientWidth;H=c.clientHeight;c.width=W*r;c.height=H*r;x.setTransform(r,0,0,r,0,0);};
+  function leaf(px,py,L,ang){
+    x.save();x.translate(px,py);x.rotate(ang);
+    x.beginPath();x.moveTo(0,0);x.bezierCurveTo(L*.25,-L*.42,L*.75,-L*.32,L,0);x.bezierCurveTo(L*.75,L*.32,L*.25,L*.42,0,0);
+    x.fillStyle='rgba(169,194,106,.16)';x.fill();x.strokeStyle='#a9c26a';x.lineWidth=1.6;x.stroke();
+    x.beginPath();x.moveTo(-L*.16,0);x.lineTo(L,0);
+    for(let i=1;i<6;i++){const a=L*i*.15,b=L*(.2-Math.abs(i-2.6)*.035);x.moveTo(a,0);x.lineTo(a+b*.8,-b);x.moveTo(a,0);x.lineTo(a+b*.8,b);}
+    x.lineWidth=1;x.stroke();x.restore();
+  }
+  function draw(t){
+    x.clearRect(0,0,W,H);
+    const L=Math.min(W*.27,H*.62),mid=H*.52,x0=L*1.08,amp=H*.3,turn=x0+(W-x0)*.42;
+    leaf(L*.18,mid+L*.12,L*.92,-.12);leaf(L*.16,mid+L*.16,L*.6,.75);leaf(L*.16,mid+L*.06,L*.6,-.98);
+    const v=x=>sig((x-x0)/70-t*1.1);
+    const g=x.createLinearGradient(x0,0,W,0);g.addColorStop(0,'#a9c26a');g.addColorStop(.42,'#d9ae6a');g.addColorStop(.62,'rgba(217,174,106,.12)');g.addColorStop(1,'rgba(217,174,106,.05)');
+    x.beginPath();for(let p=x0;p<=W;p+=2){const e=Math.min(1,(p-x0)/60),y=mid-v(p)*amp*e;p===x0?x.moveTo(p,y):x.lineTo(p,y);}
+    x.strokeStyle=g;x.lineWidth=1.8;x.stroke();
+    x.strokeStyle='rgba(241,231,214,.09)';x.lineWidth=1;
+    for(let i=-2;i<=2;i++){const y=mid-i*amp*.42;x.beginPath();x.moveTo(turn,y);x.lineTo(W,y);x.stroke();}
+    const step=W<600?34:46,shift=(t*77)%step,base=Math.floor(t*77/step);
+    for(let k=0,p=turn-step+shift;p<W+step;p+=step,k++){
+      const a=Math.max(0,Math.min(1,(p-turn)/60))*Math.max(0,Math.min(1,(W-p)/50));if(!a)continue;
+      const y=mid-Math.max(-2,Math.min(2,Math.round(sig((k-base)*.9)*2.8)))*amp*.42,r=W<600?6:8;
+      x.globalAlpha=a*.22;x.fillStyle='#d9ae6a';x.beginPath();x.arc(p,y,r*2.1,0,7);x.fill();
+      x.globalAlpha=a;x.beginPath();x.arc(p,y,r,0,7);x.fill();
+    }
+    x.globalAlpha=1;
+  }
+  const loop=n=>{draw(n/1000);raf=requestAnimationFrame(loop);};
+  const go=()=>{cancelAnimationFrame(raf);raf=0;if(seen&&!still.matches)raf=requestAnimationFrame(loop);else draw(3);};
+  const ro=new ResizeObserver(()=>{size();draw(3);});ro.observe(c);
+  const io=new IntersectionObserver(e=>{seen=e[e.length-1].isIntersecting;go();});io.observe(c);
+  if(still.addEventListener)still.addEventListener('change',go);
+}
+</script>
+<script>
+{
+  /* tech rider e stage plan: si aprono sopra la pagina */
+  const dialoghi=[...document.querySelectorAll('dialog.scheda')];
+  document.addEventListener('click',e=>{
+    const b=e.target.closest('[data-apri]');
+    if(b){dialoghi.forEach(d=>d.open&&d.close());const d=document.getElementById(b.dataset.apri);d.showModal();d.querySelector('.corpo').scrollTop=0;return;}
+    if(e.target.closest('.chiudi')||e.target.matches('dialog.scheda'))e.target.closest('dialog').close();
+    const l=e.target.closest('[data-lang]');
+    if(l){const d=l.closest('dialog');
+      d.querySelectorAll('[data-lang]').forEach(x=>x.setAttribute('aria-pressed',String(x===l)));
+      d.querySelectorAll('[data-testo]').forEach(x=>x.hidden=x.dataset.testo!==l.dataset.lang);}
+  });
+}
+</script>
+<script src="menu.js?v=bff9e2d8"></script>
+</body>
+</html>
