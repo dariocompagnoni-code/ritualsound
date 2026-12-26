@@ -102,8 +102,7 @@
         <li><button type="button" data-suona="martellato" aria-pressed="false">Paiste Bronze Gong</button></li>
         <li><button type="button" data-suona="piccolo" aria-pressed="false">Paiste Nettuno</button></li>
         <li><button type="button" data-suona="tamburo" aria-pressed="false">Tamburo sciamanico</button></li>
-        <li><button type="button" data-suona="shruti" aria-pressed="false">Shruti box</button></li>
-        <li><button type="button" data-suona="fujara" aria-pressed="false">Fujara</button></li>
+        <li><button type="button" data-suona="fujara" aria-pressed="false">Shruti box + Fujara</button></li>
         <li><button type="button" data-suona="kalimba" aria-pressed="false">Kalimba</button></li>
       </ul>
       <p class="avviso" id="avviso" role="status"></p>
@@ -162,7 +161,7 @@
   const segna=(k,on)=>Object.keys(INSIEME).filter(x=>INSIEME[x]===k).concat(k).forEach(x=>segnaUno(x,on));
   const segnaUno=(k,on)=>{
     const g=svg.querySelector(`.ins[data-id="${k}"]`),b=document.querySelector(`[data-suona="${k}"]`);
-    g.setAttribute('aria-pressed',String(on));b.setAttribute('aria-pressed',String(on));
+    g.setAttribute('aria-pressed',String(on));if(b)b.setAttribute('aria-pressed',String(on));
     g.querySelectorAll('.onda').forEach(x=>x.remove());
     if(on){
       const q=g.querySelector('.oro').getBBox(),r=Math.max(60,Math.min(q.width,q.height)/2);
