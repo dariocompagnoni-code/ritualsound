@@ -166,7 +166,7 @@ details p{color:var(--soft);padding-bottom:12px}
 .dropbtn.hint svg{animation:nudge 1.2s ease-in-out 1.2s 3}
 @keyframes nudge{50%{transform:translateY(4px)}}
 @media(prefers-reduced-motion:reduce){.dropbtn.hint svg{animation:none}}
-.drop{position:absolute;top:100%;left:0;z-index:20;width:min(330px,calc(100vw - 40px));background:#1d1510;border:1px solid rgba(217,174,106,.45);border-radius:8px;padding:8px;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.drop{position:absolute;top:100%;left:0;z-index:20;width:min(350px,calc(100vw - 40px));background:#1d1510;border:1px solid rgba(217,174,106,.45);border-radius:8px;padding:8px;box-shadow:0 18px 40px rgba(0,0,0,.45)}
 .drop a{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:6px;text-decoration:none;opacity:1;min-height:44px}
 .drop a:hover,.drop a:focus-visible{background:rgba(217,174,106,.12)}
 .drop b{font:400 20px/1.15 'Rozha One',serif;color:#f1e7d6}
@@ -328,3 +328,9 @@ details p{color:var(--soft);padding-bottom:12px}
 .entra{--entra:90px}
 @media(min-width:900px){.entra{--entra:60px}}
 .entra::before{-webkit-mask-image:linear-gradient(to bottom,transparent 0,rgba(0,0,0,.2) calc(var(--entra)*.25),rgba(0,0,0,.8) calc(var(--entra)*.75),#000 var(--entra));mask-image:linear-gradient(to bottom,transparent 0,rgba(0,0,0,.2) calc(var(--entra)*.25),rgba(0,0,0,.8) calc(var(--entra)*.75),#000 var(--entra))}
+/* menu Bagni sonori: ritratto e simboli a destra delle voci */
+#drop a:has(.segno){position:relative;padding-right:88px}
+.segno{position:absolute;right:12px;top:50%;width:64px;height:48px;transform:translateY(-50%);display:grid;place-items:center;color:var(--bronze);pointer-events:none}
+.segno svg{width:60px;height:34px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linejoin:round;overflow:visible;opacity:.85}
+.segno svg[viewBox="5 4 29 29"]{height:40px}
+.segno img{width:48px;height:48px;border-radius:50%;object-fit:cover;display:block}
