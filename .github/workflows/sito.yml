@@ -1,0 +1,46 @@
+# Mette online la cartella "sito" con GitHub Pages.
+# Parte a ogni modifica e, una volta all'ora, controlla se nel foglio Google delle date è cambiato qualcosa.
+name: Sito
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+  actions: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+env:
+  FOGLIO: https://docs.google.com/spreadsheets/d/100xcAcefTY3pJ-LTiFBmN8tvb89TbbPf0rGZxDIDVGg/gviz/tq?tqx=out:csv
+jobs:
+  pubblica:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.online.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: pagine
+        uses: actions/configure-pages@v6
+      - name: Leggi le date dal foglio Google
+        id: date
+        env:
+          SITO: ${{ steps.pagine.outputs.base_url }}
+        run: bash .github/date.sh "$FOGLIO" "$SITO/date.csv" sito/date.csv "$GITHUB_EVENT_NAME" >> "$GITHUB_OUTPUT"
+      - if: steps.date.outputs.pubblica == 'si'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: sito
+      - if: steps.date.outputs.pubblica == 'si'
+        id: online
+        uses: actions/deploy-pages@v5
+      # GitHub spegne i controlli orari dopo 60 giorni senza attività: questo li tiene accesi
+      - if: github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/sito.yml/enable"

@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Archivio – Ritual Sound</title>
+<link rel="icon" href="media/logo-160.png">
+<link rel="stylesheet" href="style.css">
+<style>
+/* VOICE quieta, da album dei ricordi
+   IDEA una bacheca di locandine: ogni incontro è una scheda che si apre
+   PICTURE la griglia delle copertine (volantino o, in attesa, data incisa su cimatica bronzo)
+   COLOUR legno scuro #17110c, bronzo #d9ae6a, carta #f4ecdf
+   TYPE Rozha One + Jost, come il resto del sito */
+.filters{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:26px;align-items:center}
+.fgroup{display:flex;flex-wrap:wrap;gap:8px}
+.fbtn{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid rgba(217,174,106,.5);background:transparent;color:#f1e7d6;font:400 15px 'Jost',sans-serif;cursor:pointer}
+.fbtn[aria-pressed=true]{background:var(--bronze);color:#1b130d;border-color:var(--bronze)}
+.anote{font:400 22px/1.3 'Rozha One',serif;color:var(--bronze);margin:22px 0 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:26px 22px;margin-top:34px}
+.card{display:flex;flex-direction:column;text-align:left;padding:0;border:0;background:none;color:inherit;cursor:pointer;font:inherit}
+.cover{position:relative;width:100%;aspect-ratio:3/2;border-radius:6px;overflow:hidden;background:#0e0a07;border:1px solid rgba(241,231,214,.16);transition:border-color .4s,transform .6s}
+.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.cover img.bg{object-fit:cover;filter:blur(14px) brightness(.55);transform:scale(1.15)}
+.cover.empty{display:flex;flex-direction:column;justify-content:flex-end;padding:20px;isolation:isolate}
+.cover.empty::before{content:"";position:absolute;inset:-10%;z-index:-1;background:url(media/cimatica-bronzo.jpg) center/cover;opacity:.22;mix-blend-mode:screen;transition:opacity .6s,transform 1.4s}
+.cover.empty b{font:400 58px/.9 'Rozha One',serif;color:#f1e7d6}
+.cover.empty span{color:var(--bronze);font-size:15px;margin-top:6px}
+.card:hover .cover,.card:focus-visible .cover{border-color:var(--bronze);transform:translateY(-3px)}
+.card:hover .cover.empty::before{opacity:.38;transform:scale(1.05)}
+.card .tag{font-size:13px;color:var(--bronze);margin-top:14px}
+.card h3{font-size:24px;margin:4px 0 4px;color:#f1e7d6}
+.card .w{font-size:15px;color:#bfb09a}
+.badge{position:absolute;top:10px;right:10px;display:flex;gap:6px}
+.badge i{font-style:normal;font-size:12px;padding:3px 9px;border-radius:999px;background:rgba(23,17,12,.75);color:#f1e7d6;border:1px solid rgba(241,231,214,.3)}
+.yr{grid-column:1/-1;font:400 30px/1 'Rozha One',serif;color:var(--bronze);border-bottom:1px solid rgba(217,174,106,.3);padding-bottom:10px;margin-top:14px}
+.yr:first-child{margin-top:0}
+.empty-msg{grid-column:1/-1;color:#bfb09a}
+/* scheda aperta */
+.dlg{position:fixed;inset:0;z-index:100;background:rgba(10,7,5,.94);overflow-y:auto;padding:max(16px,env(safe-area-inset-top,0px)) 16px max(24px,env(safe-area-inset-bottom,0px))}
+.dlg[hidden]{display:none}
+.dbox{position:relative;max-width:900px;margin:40px auto;background:var(--paper);color:var(--ink);border-radius:8px;padding:clamp(22px,4vw,44px)}
+.dbox .kick{margin-bottom:.3em}
+.dbox h2{font-size:clamp(30px,5vw,46px);margin-bottom:.2em}
+.dbox .w{color:var(--soft);margin-bottom:18px}
+.dclose{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.dclose svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8}
+.gal{position:relative;margin:8px 0 22px}
+.strip{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin}
+.strip>figure{flex:0 0 min(100%,520px);margin:0;scroll-snap-align:start}
+.strip img,.strip video{width:100%;max-height:70svh;object-fit:contain;background:#17110c;border-radius:6px;display:block}
+.moments{margin-top:34px}
+.moments h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:14px}
+.mstrip{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:thin}
+.mstrip>button{flex:0 0 clamp(170px,22vw,250px);scroll-snap-align:start;padding:0;border:1px solid rgba(241,231,214,.18);border-radius:6px;overflow:hidden;background:#0e0a07;cursor:pointer;position:relative;aspect-ratio:3/4;transition:border-color .4s}
+.mstrip>button:hover,.mstrip>button:focus-visible{border-color:var(--bronze)}
+.mstrip img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s}
+.mstrip>button:hover img{transform:scale(1.05)}
+.mstrip .mcap{position:absolute;left:0;right:0;bottom:0;padding:26px 12px 10px;background:linear-gradient(transparent,rgba(14,10,7,.88));color:#f1e7d6;font-size:13px;text-align:left}
+.mstrip .mplay{position:absolute;top:10px;left:10px;width:38px;height:38px;border-radius:50%;background:rgba(23,17,12,.6);border:1px solid rgba(241,231,214,.6);display:grid;place-items:center}
+.mstrip .mplay svg{width:14px;height:14px;fill:#f1e7d6;margin-left:2px}
+.moments[hidden]{display:none}
+.galnav{display:flex;gap:10px;justify-content:flex-end;margin-top:10px}
+.galnav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--clay);background:none;color:var(--clay);cursor:pointer;font-size:20px}
+.pending{border:1px dashed var(--line);border-radius:6px;padding:18px;color:var(--soft);font-size:15px;margin:8px 0 22px}
+.dtext{font-size:17px;max-width:38em}
+.dtext p{margin:0 0 1em}
+.dtext p:first-child{font-size:19px}
+.dacts{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.dacts .btn.ghost{color:var(--ink)}
+</style>
+</head>
+<body>
+<header class="sub">
+  <div class="top" style="position:static" data-wordmark-box>
+    <a class="brand" href="index.html" aria-label="Ritual Sound"><img src="media/logo-160.png" alt="" width="40" height="40"><span class="word" data-wordmark>Ritual Sound</span></a>
+    <nav class="nav" aria-label="Sezioni del sito">
+      <div class="navitem">
+        <a href="index.html" aria-current="page">Bagni sonori</a>
+        <button class="dropbtn" id="dropBtn" type="button" aria-expanded="false" aria-controls="drop" aria-label="Mostra le pagine di Bagni sonori"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="drop" id="drop" hidden>
+          <a href="index.html" class="droptop"><b>Bagni sonori</b><span>La pagina principale e le prossime date</span></a>
+          <a href="chi.html"><b>Chi conduce</b><span>Dario Compagnoni</span></a>
+          <a href="sessioni.html"><b>Sessioni individuali</b><span>Un viaggio sonoro tutto per te</span></a>
+          <a href="onde.html"><b>Il suono e il cervello</b><span>Le onde cerebrali e il viaggio sonoro</span></a>
+          <a href="ruota.html"><b>Celebrare</b><span>Il valore dei momenti speciali</span></a>
+          <a href="strumenti.html"><b>Gli strumenti</b><span>Tocca e ascolta Gong, tamburo, fujara…</span></a>
+          <a href="archivio.html" aria-current="page"><b>Archivio</b><span>Gli incontri passati: volantini, foto, video</span></a>
+        </div>
+      </div>
+      <div class="navitem">
+          <a href="live.html">Live set</a>
+          <button class="dropbtn" type="button" aria-expanded="false" aria-controls="dropLive" aria-label="Mostra le pagine di Live set"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="drop" id="dropLive" hidden>
+            <a href="live.html" class="droptop"><b>Live set</b><span>Tutti i progetti dal vivo</span></a>
+            <a href="aani.html"><b>Project Aañi</b><span>Voce, Gong, elettronica e musica delle piante</span></a>
+            <a href="apura.html"><b>Apura Tribal Vibes</b><span>Archivio dei live, 2023–2025</span></a>
+          </div>
+        </div>
+      <a href="index.html#streaming">Streaming</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="band dark" style="padding-top:clamp(36px,5vw,64px);min-height:70vh">
+  <div class="wrap">
+    <p class="kick">Archivio</p>
+    <h1 style="font-size:clamp(40px,6vw,72px);margin-bottom:.3em">I viaggi già percorsi</h1>
+    <p style="color:#cdbfa8;max-width:36em">Ogni incontro lascia una traccia: un volantino, qualche immagine, il suono che ha attraversato la sala o il bosco. Qui le raccogliamo, dalla più recente.</p>
+    <div class="moments" id="moments" hidden>
+      <h2>Momenti dal cammino</h2>
+      <div class="mstrip" id="mstrip" tabindex="0" aria-label="Foto e video degli incontri, scorri di lato"></div>
+    </div>
+    <div class="filters" role="group" aria-label="Filtra gli incontri">
+      <div class="fgroup" id="fYear" aria-label="Anno"></div>
+      <div class="fgroup" id="fType" aria-label="Ambiente"></div>
+    </div>
+    <p class="anote" id="anote"></p>
+    <div class="grid" id="grid" aria-live="polite"></div>
+    <p style="margin-top:48px;display:flex;flex-wrap:wrap;gap:12px"><a class="btn" href="index.html#date">Vedi le prossime date</a><a class="btn ghost" href="https://www.youtube.com/@dario_ritual_sound">Tutti i video sul canale</a></p>
+  </div>
+</section>
+</main>
+
+<div class="dlg" id="dlg" hidden role="dialog" aria-modal="true" aria-labelledby="dTitle">
+  <div class="dbox">
+    <button class="dclose" id="dClose" type="button" aria-label="Chiudi la scheda"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <p class="kick" id="dKick"></p>
+    <h2 id="dTitle"></h2>
+    <p class="w" id="dWhere"></p>
+    <div id="dMedia"></div>
+    <div class="dtext" id="dText"></div>
+    <div class="dacts" id="dActs"></div>
+  </div>
+</div>
+
+<footer class="band dark center">
+  <div class="wrap" style="max-width:760px">
+    <img class="biglogo" src="media/logo.png" alt="Logo Ritual Sound" width="110" height="110" loading="lazy">
+    <div class="msgbtns">
+      <a class="btn" href="https://wa.me/393290065098?text=Ciao%20Dario%2C%20vorrei%20informazioni%20sui%20bagni%20sonori">Scrivimi su WhatsApp</a>
+      <a class="btn tg" href="https://t.me/+393290065098">Scrivimi su Telegram</a>
+    </div>
+    <p class="contact"><a href="mailto:info@ritualsound.it"><svg class="mail" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.5 6.5l8.5 7 8.5-7"/></svg>info@ritualsound.it</a></p>
+    <div class="social">
+      <a href="https://www.facebook.com/darioritualsound"><img src="media/ico-fb.png" alt="" width="44" height="44"><span>Facebook<b>@darioritualsound</b></span></a>
+      <a href="https://www.instagram.com/dario_ritual_sound"><img src="media/ico-ig.png" alt="" width="44" height="44"><span>Instagram<b>@dario_ritual_sound</b></span></a>
+      <a href="https://www.youtube.com/@dario_ritual_sound"><img src="media/ico-yt.png" alt="" width="44" height="44"><span>YouTube<b>@dario_ritual_sound</b></span></a>
+    </div>
+    <div class="foot"><a href="index.html">Bagni sonori</a><a href="live.html">Live set</a><a href="privacy.html">Privacy</a><span style="display:flex;align-items:center;min-height:44px">ritualsound.it</span></div>
+  </div>
+</footer>
+
+<script>
+{
+  /* L'archivio storico (2017 → oggi) sta in archivio.json, ricavato dagli eventi della pagina Facebook.
+     Gli incontri nuovi arrivano dal foglio Google delle date ("Ritual Sound – date bagni sonori"):
+     quando una data è passata compare qui da sola, se non è già nell'archivio.
+     Colonne facoltative del foglio: tema, estratto, locandina (file in media/locandine/),
+     foto (file in media/archivio/, separati da virgola), video (link YouTube). */
+  const SHEET_ID='';
+  const TIPO={sala:'In sala',natura:'In natura',bosco:'In natura',speciale:'Evento speciale'};
+  const tkey=t=>{t=(t||'').toLowerCase();return t=='bosco'?'natura':t;};
+  const MON=['gen','feb','mar','apr','mag','giu','lug','ago','set','ott','nov','dic'];
+  const MONL=['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
+
+  function parseCSV(t){const rows=[];let r=[],f='',q=false;
+    for(let i=0;i<t.length;i++){const c=t[i];
+      if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}
+      else if(c=='"')q=true;else if(c==','){r.push(f);f=''}
+      else if(c=='\n'||c=='\r'){if(c=='\r'&&t[i+1]=='\n')i++;r.push(f);rows.push(r);r=[];f=''}
+      else f+=c}
+    if(f||r.length){r.push(f);rows.push(r)}
+    const h=rows.shift().map(s=>s.trim().toLowerCase());
+    return rows.filter(x=>x.some(v=>v.trim())).map(x=>Object.fromEntries(h.map((k,i)=>[k,(x[i]||'').trim()])));}
+  /* data piena (2026-11-01 o 1/11/2026) oppure solo mese (2025-05) */
+  function toDate(s){s=s||'';let m=/^(\d{4})-(\d{1,2})(?:-(\d{1,2}))?/.exec(s);
+    if(m)return{d:new Date(+m[1],m[2]-1,+(m[3]||1)),full:!!m[3]};
+    m=/^(\d{1,2})\/(\d{1,2})\/(\d{4})/.exec(s);if(m)return{d:new Date(+m[3],m[2]-1,+m[1]),full:true};return null;}
+  const clean=s=>(s||'').replace(/[^\w.\-]/g,'');
+
+  const list2=s=>(s||'').split(',').map(x=>x.trim()).filter(Boolean);
+  let ALL=[],year=null,type='tutti';
+  /* Servizio fotografico in sala (2017): non è un incontro, apre la galleria ma non compare tra le schede */
+  const STUDIO={d:new Date(2017,0,1),soloAnno:true,tipo:'sala',titolo:'La sala dei Gong',luogo:'Sala dei Gong',
+    testo:'Immagini di un servizio fotografico in sala, nel 2017: i Gong preparati, le candele accese, i tappetini in attesa. Il momento prima del viaggio, quando il suono non è ancora iniziato.',
+    foto:Array.from({length:9},(_,i)=>'sala-gong-2017-'+(i+1)+'.jpg').join(',')};
+  function moments(){
+    const box=document.getElementById('mstrip');box.textContent='';let n=0;
+    [STUDIO,...ALL].forEach(e=>{
+      const when=e.soloAnno?String(e.d.getFullYear()):(e.full?e.d.getDate()+' ':'')+MONL[e.d.getMonth()]+' '+e.d.getFullYear();
+      const add=(src,isClip)=>{const b=document.createElement('button');b.type='button';
+        const im=document.createElement('img');im.src=isClip?src.replace(/\.mp4$/,'.jpg'):src;im.alt='';im.loading='lazy';b.appendChild(im);
+        if(isClip){const p=document.createElement('span');p.className='mplay';p.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg>';b.appendChild(p);}
+        const cap=document.createElement('span');cap.className='mcap';cap.textContent=[e.luogo,when].filter(Boolean).join(' · ');b.appendChild(cap);
+        b.setAttribute('aria-label',(isClip?'Video':'Foto')+': '+(e.titolo||'')+', '+when);b.onclick=()=>open(e);box.appendChild(b);n++;};
+      list2(e.foto).forEach(f=>add('media/archivio/'+clean(f),false));
+      list2(e.clip).forEach(f=>add('media/archivio/'+clean(f),true));
+    });
+    document.getElementById('moments').hidden=!n;
+  }
+  const grid=document.getElementById('grid');
+
+  function prep(list){
+    const today=new Date();today.setHours(0,0,0,0);
+    return list.map(e=>{const t=toDate(e.data);return t?{...e,d:t.d,full:t.full}:null})
+      .filter(e=>e&&e.d<today&&!/^(no|n|false)$/i.test(e.visibile||''))
+      .sort((a,b)=>b.d-a.d);
+  }
+  function filters(){
+    const years=[...new Set(ALL.map(e=>e.d.getFullYear()))];
+    const types=[...new Set(ALL.map(e=>tkey(e.tipo)).filter(t=>TIPO[t]))];
+    const mk=(box,opts,cur,set)=>{box.textContent='';opts.forEach(([v,l])=>{const b=document.createElement('button');b.type='button';b.className='fbtn';b.textContent=l;b.setAttribute('aria-pressed',String(v==cur));b.onclick=()=>{set(v);filters();render();};box.appendChild(b);});};
+    mk(document.getElementById('fYear'),[['tutti','Tutti gli anni'],...years.map(y=>[String(y),String(y)])],year,v=>year=v);
+    mk(document.getElementById('fType'),[['tutti','Ovunque'],...types.map(t=>[t,TIPO[t]])],type,v=>type=v);
+  }
+  function render(){
+    grid.textContent='';
+    const list=ALL.filter(e=>(year=='tutti'||String(e.d.getFullYear())==year)&&(type=='tutti'||tkey(e.tipo)==type));
+    if(!list.length){const p=document.createElement('p');p.className='empty-msg';p.textContent='Nessun incontro con questi filtri.';grid.appendChild(p);return;}
+    let lastY=null;
+    list.forEach(e=>{
+      const y=e.d.getFullYear();
+      if(y!==lastY&&year=='tutti'){const h=document.createElement('p');h.className='yr';h.textContent=String(y);grid.appendChild(h);lastY=y;}
+      const c=document.createElement('button');c.type='button';c.className='card';
+      const cov=document.createElement('div');
+      const fl=e.locandina?'media/locandine/'+clean(e.locandina):'';
+      const foto=list2(e.foto);
+      if(fl||foto.length){cov.className='cover';const src=fl||'media/archivio/'+clean(foto[0]);[['bg'],['']].forEach(([k])=>{const im=document.createElement('img');im.loading='lazy';im.alt='';if(k)im.className=k;im.src=src;cov.appendChild(im);});}
+      else{cov.className='cover empty';const b=document.createElement('b');b.textContent=e.full?String(e.d.getDate()):MON[e.d.getMonth()];const s=document.createElement('span');s.textContent=e.full?MONL[e.d.getMonth()]+' '+y:String(y);cov.append(b,s);}
+      const clips=list2(e.clip);const badges=[];if(foto.length)badges.push(foto.length+' foto');if(clips.length||e.video)badges.push((clips.length>1?clips.length+' ':'')+'video');
+      if(badges.length){const bd=document.createElement('span');bd.className='badge';badges.forEach(t=>{const i=document.createElement('i');i.textContent=t;bd.appendChild(i)});cov.appendChild(bd);}
+      const tag=document.createElement('span');tag.className='tag';tag.textContent=[TIPO[(e.tipo||'').toLowerCase()],e.tema].filter(Boolean).join(' · ');
+      const h=document.createElement('h3');h.textContent=e.titolo||'Bagno di Gong';
+      const w=document.createElement('span');w.className='w';w.textContent=[e.luogo,e.citta].filter(Boolean).join(', ');
+      c.append(cov,tag,h,w);
+      c.setAttribute('aria-label','Apri la scheda: '+h.textContent+', '+(e.full?e.d.getDate()+' ':'')+MONL[e.d.getMonth()]+' '+y);
+      c.onclick=()=>open(e);
+      grid.appendChild(c);
+    });
+  }
+
+  const dlg=document.getElementById('dlg');let lastFocus=null;
+  function open(e){
+    const foto=list2(e.foto),clips=list2(e.clip),fl=e.locandina?'media/locandine/'+clean(e.locandina):'';
+    lastFocus=document.activeElement;
+    const y=e.d.getFullYear();
+    document.getElementById('dKick').textContent=[e.soloAnno?String(y):(e.full?e.d.getDate()+' ':'')+MONL[e.d.getMonth()]+' '+y,TIPO[(e.tipo||'').toLowerCase()],e.tema].filter(Boolean).join(' · ');
+    document.getElementById('dTitle').textContent=e.titolo||'Bagno di Gong';
+    document.getElementById('dWhere').textContent=[e.luogo,e.citta].filter(Boolean).join(', ');
+    const dt=document.getElementById('dText');dt.textContent='';
+    (e.testo||e.estratto||'').split(/\n\s*\n/).filter(Boolean).forEach(p=>{const q=document.createElement('p');q.textContent=p;dt.appendChild(q);});
+    const media=document.getElementById('dMedia');media.textContent='';
+    const imgs=[...(fl?[[fl,'Volantino']]:[]),...foto.map((f,i)=>['media/archivio/'+clean(f),'Foto '+(i+1)]),...clips.map((f,i)=>['media/archivio/'+clean(f),'Video '+(i+1),'v'])];
+    if(imgs.length){
+      const gal=document.createElement('div');gal.className='gal';
+      const strip=document.createElement('div');strip.className='strip';strip.tabIndex=0;strip.setAttribute('aria-label','Volantino e foto, scorri di lato');
+      imgs.forEach(([src,alt,kind])=>{const f=document.createElement('figure');
+        if(kind){const v=document.createElement('video');v.src=src;v.poster=src.replace(/\.mp4$/,'.jpg');v.controls=true;v.playsInline=true;v.preload='none';v.setAttribute('aria-label',alt+' – '+(e.titolo||''));f.appendChild(v);}
+        else{const im=document.createElement('img');im.src=src;im.alt=alt+' – '+(e.titolo||'');im.loading='lazy';f.appendChild(im);}
+        strip.appendChild(f);});
+      gal.appendChild(strip);
+      if(imgs.length>1){const nav=document.createElement('div');nav.className='galnav';
+        [['‹','Immagine precedente',-1],['›','Immagine successiva',1]].forEach(([t,l,dir])=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.setAttribute('aria-label',l);b.onclick=()=>strip.scrollBy({left:dir*strip.clientWidth*.9,behavior:'smooth'});nav.appendChild(b);});
+        strip.addEventListener('keydown',k=>{if(k.key==='ArrowRight')strip.scrollBy({left:strip.clientWidth*.9,behavior:'smooth'});if(k.key==='ArrowLeft')strip.scrollBy({left:-strip.clientWidth*.9,behavior:'smooth'});});
+        gal.appendChild(nav);}
+      media.appendChild(gal);
+    }
+    const acts=document.getElementById('dActs');acts.textContent='';
+    if(e.video&&/^https:\/\/(www\.)?(youtu\.be|youtube\.com)\//.test(e.video)){const a=document.createElement('a');a.className='btn';a.href=e.video;a.textContent='Guarda il video su YouTube';acts.appendChild(a);}
+    const back=document.createElement('button');back.type='button';back.className='btn ghost';back.textContent="Torna all'archivio";back.onclick=close;acts.appendChild(back);
+    dlg.hidden=false;document.body.style.overflow='hidden';dlg.scrollTop=0;document.getElementById('dClose').focus();
+  }
+  function close(){dlg.querySelectorAll('video').forEach(v=>v.pause());dlg.hidden=true;document.body.style.overflow='';if(lastFocus)lastFocus.focus();}
+  document.getElementById('dClose').addEventListener('click',close);
+  dlg.addEventListener('click',e=>{if(e.target===dlg)close();});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!dlg.hidden)close();});
+
+  function show(list){
+    ALL=prep(list);
+    if(year===null||(year!='tutti'&&!ALL.some(e=>String(e.d.getFullYear())==year)))year=ALL.length?String(ALL[0].d.getFullYear()):'tutti';
+    const first=ALL.length?ALL[ALL.length-1].d.getFullYear():'';
+    document.getElementById('anote').textContent=ALL.length?ALL.length+' viaggi sonori dal '+first+' a oggi':'';
+    filters();render();moments();
+  }
+  let base=[];
+  fetch('archivio.json').then(r=>r.ok?r.json():[]).then(a=>{base=Array.isArray(a)?a:[];show(base);
+    return fetch('date.csv');})
+    .then(r=>r&&r.ok?r.text():Promise.reject())
+    .then(t=>{const have=new Set(base.map(e=>e.data));const add=parseCSV(t).filter(e=>e.data&&!have.has(e.data));if(add.length)show(base.concat(add));})
+    .catch(()=>{});
+}
+</script>
+<script src="menu.js"></script>
+<script src="wordmark.js"></script>
+</body>
+</html>
