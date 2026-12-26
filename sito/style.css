@@ -45,7 +45,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .intro:has(.cimv)::before{content:none}
 /* sfondo dell'apertura: cimatica animata (Kling), rallentata (loop di 8 s), in loop; stessa area e stesse sfumature della foto statica, con parte del disco centrale a sinistra */
 /* zoom out del 20% dentro la stessa area: nel video sono aggiunti 90px specchiati sopra e sotto (1350x900 invece di 720) */
-.cimv{position:absolute;left:0;top:80px;width:100%;height:calc(100% - 10px);z-index:-1;pointer-events:none;object-fit:cover;object-position:6% center;mix-blend-mode:screen;opacity:.24;-webkit-mask-image:radial-gradient(120% 90% at 0% 50%,#000 30%,transparent 85%),linear-gradient(180deg,transparent,#000 12%,#000 84%,transparent);-webkit-mask-composite:source-in;mask-image:radial-gradient(120% 90% at 0% 50%,#000 30%,transparent 85%),linear-gradient(180deg,transparent,#000 12%,#000 84%,transparent);mask-composite:intersect}
+.cimv{position:absolute;left:0;top:80px;width:100%;height:calc(100% - 10px);z-index:-1;pointer-events:none;object-fit:cover;object-position:6% center;background:url(media/cimatica-lenta.jpg) 6% center/cover no-repeat;mix-blend-mode:screen;opacity:.24;-webkit-mask-image:radial-gradient(120% 90% at 0% 50%,#000 30%,transparent 85%),linear-gradient(180deg,transparent,#000 12%,#000 84%,transparent);-webkit-mask-composite:source-in;mask-image:radial-gradient(120% 90% at 0% 50%,#000 30%,transparent 85%),linear-gradient(180deg,transparent,#000 12%,#000 84%,transparent);mask-composite:intersect}
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .brand{font-family:'Rozha One',serif;font-size:26px;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;min-height:44px;display:flex;align-items:center}
 .nav{display:flex;flex-wrap:wrap;gap:0 22px;font-size:15px}
@@ -298,3 +298,5 @@ details p{color:var(--soft);padding-bottom:12px}
 #dropLive a[href*="apura"] b,.proj[href*="apura"] b{font-family:'Share Tech Mono','Jost',monospace;text-transform:uppercase;letter-spacing:.03em}
 #dropLive a[href*="aani"] b{font-size:20px}
 #dropLive a[href*="apura"] b{font-size:18px;letter-spacing:.01em;white-space:nowrap}
+/* telefono: cimatica di apertura più lontana (-30%) e più veloce (+50%) nella stessa area, cerchio delle FAQ più veloce (+50%) */
+@media(max-width:560px){.cimv{object-position:left center;background:url(media/cimatica-telefono.jpg) left center/cover no-repeat}.faqbg i{animation-duration:67.3s}}
