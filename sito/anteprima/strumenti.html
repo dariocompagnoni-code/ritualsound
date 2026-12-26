@@ -81,7 +81,7 @@
     <div>
       <p class="kick">Gli strumenti</p>
       <h1 class="titolo">Tocca, ascolta, componi</h1>
-      <p style="color:var(--soft)">Tocca gli strumenti a colori: ognuno suona per poco meno di un minuto, e i suoni si sommano. Il tamburo tiene il ritmo finché non lo tocchi di nuovo. Lasciali risuonare insieme e crea il tuo piccolo bagno sonoro.</p>
+      <p style="color:var(--soft)">Tocca gli strumenti a colori: ognuno suona per poco meno di un minuto, e i suoni si sommano. Lasciali risuonare insieme e crea il tuo piccolo bagno sonoro.</p>
     </div>
     <figure class="stanza">
       <svg viewBox="0 0 2048 1536" preserveAspectRatio="xMidYMid slice" role="group" aria-label="I miei strumenti: in bianco e nero la sala, a colori quelli che si potranno suonare">
@@ -137,7 +137,7 @@
     grande:'media/suoni/grande.mp3?v=44bf14',
     martellato:'media/suoni/martellato.mp3?v=770e05',
     piccolo:'media/suoni/piccolo.mp3?v=9f7d98',
-    tamburo:'media/suoni/tamburo.mp3?v=960f5b',
+    tamburo:'media/suoni/tamburo.mp3?v=88630b',
     fujara:'media/suoni/fujara.mp3?v=eee4b4',
     kalimba:'media/suoni/kalimba.mp3?v=22cd93'
   };
@@ -156,7 +156,6 @@
   const scarica=k=>dati[k]=dati[k]||fetch(FILE[k]).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer();}).catch(e=>{delete dati[k];throw e;});
   const decodifica=b=>new Promise((si,no)=>{const p=ctx.decodeAudioData(b.slice(0),si,no);if(p&&p.catch)p.catch(no);});
   /* shruti e fujara sono registrate insieme: toccarne una le accende tutte e due */
-  const LOOP={tamburo:[0.1,42.006054]}; /* il tamburo gira a tempo: secondi di inizio e fine del giro */
   const INSIEME={shruti:'fujara'},capo=k=>INSIEME[k]||k;
   const segna=(k,on)=>Object.keys(INSIEME).filter(x=>INSIEME[x]===k).concat(k).forEach(x=>segnaUno(x,on));
   const segnaUno=(k,on)=>{
@@ -179,7 +178,7 @@
     const v=attivi[k]={};avviso.textContent='';segna(k,true);
     try{
       const b=await decodifica(await scarica(k));if(attivi[k]!==v)return;
-      v.s=ctx.createBufferSource();v.g=ctx.createGain();v.s.buffer=b;if(LOOP[k]){v.s.loop=true;[v.s.loopStart,v.s.loopEnd]=LOOP[k];}v.s.connect(v.g);v.g.connect(uscita);
+      v.s=ctx.createBufferSource();v.g=ctx.createGain();v.s.buffer=b;v.s.connect(v.g);v.g.connect(uscita);
       v.s.onended=()=>{if(attivi[k]===v){delete attivi[k];segna(k,false);}};
       v.s.start();
     }catch(e){if(attivi[k]===v){delete attivi[k];segna(k,false);}avviso.textContent='Il suono non si è caricato. Controlla la connessione e tocca di nuovo.';}
