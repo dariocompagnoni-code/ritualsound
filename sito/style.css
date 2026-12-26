@@ -241,11 +241,10 @@ details p{color:var(--soft);padding-bottom:12px}
 @media(max-width:600px){.brand{font-size:46px}}
 .brand .word{display:block;line-height:1}
 .brand .word svg{display:block}
-@font-face{font-family:'Almendra';src:url(media/fonts/almendra-bold.woff2) format('woff2');font-display:swap}
-.brand{font-family:'Almendra','Rozha One',serif}
+.brand{font-family:'Rozha One',serif}
 .brand .word{letter-spacing:0}
-/* computer: wordmark.js dà al logo l'altezza della R; i due poggiano sulla stessa linea. Telefono: logo un po' più piccolo per dare spazio alla scritta */
-@media(min-width:601px){.brand{align-items:flex-end;min-height:0}}
+/* la scritta è un disegno (wordmark.js), che da computer dà la misura anche al logo. Telefono: logo un po' più piccolo per dare spazio alla scritta */
+@media(min-width:601px){.brand{min-height:0}}
 @media(max-width:600px){.brand img{width:72px;height:72px}}
 /* cornice dei tre video: telaio nero con filo bianco */
 .videos>div{position:relative;padding:18px 18px 16px;border-radius:12px;border:.5px solid rgba(255,255,255,.55);background:#050404;
