@@ -8,7 +8,9 @@
 <link rel="icon" href="../media/logo-160.png">
 <link rel="stylesheet" href="style.css?v=ca9cc3af">
 <style>
-.stanza{margin:32px 0 0}
+.suona{display:grid;gap:clamp(20px,3vw,32px)}
+.suona .titolo{margin-bottom:.4em}
+.stanza{margin:0}
 .stanza svg{display:block;width:100%;aspect-ratio:4/3;border-radius:6px;background:#1b1713}
 .stanza polygon{vector-effect:non-scaling-stroke;stroke-linejoin:round}
 .ins{cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent}
@@ -18,7 +20,25 @@
 .ins .oro{stroke:#f0bd62;stroke-width:.75px;transition:stroke .2s,stroke-width .2s}
 .ins:hover .oro,.ins:focus-visible .oro,.ins[aria-pressed=true] .oro{stroke:#fff1cf;stroke-width:1.25px}
 .ins:focus-visible .scuro,.ins[aria-pressed=true] .scuro{stroke-width:2.25px}
-.stanza figcaption{margin-top:14px;text-align:center;font:400 26px/1.2 'Rozha One',Georgia,serif;color:var(--clay)}
+/* mentre suona: lo strumento si accende e manda cerchi, come i Gong del menu */
+.ins[aria-pressed=true] .oro{fill:#ffdf9c;fill-opacity:.16;animation:luce 2.4s ease-in-out infinite}
+@keyframes luce{50%{fill-opacity:.04}}
+.onda{fill:none;stroke:#f0bd62;stroke-width:1.5px;vector-effect:non-scaling-stroke;pointer-events:none;opacity:0;transform-box:fill-box;transform-origin:center;animation:onda 3s ease-out infinite}
+.onda+.onda{animation-delay:1s}.onda+.onda+.onda{animation-delay:2s}
+@keyframes onda{0%{transform:scale(.55);opacity:0}15%{opacity:.75}100%{transform:scale(1.9);opacity:0}}
+.nomi{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 0;padding:0;list-style:none}
+.nomi button{min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font:400 17px/1 'Rozha One',Georgia,serif;cursor:pointer;transition:background .25s,border-color .25s}
+.nomi button:hover{border-color:var(--bronze2)}
+.nomi button[aria-pressed=true]{background:var(--bronze);border-color:var(--bronze2)}
+.nomi small{font:400 12px/1 'Jost',sans-serif;opacity:.7;margin-left:6px}
+.azioni{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 0}
+.azioni .ghost[disabled]{opacity:.4;cursor:default}
+.avviso{margin:14px 0 0;color:var(--clay)}
+.avviso:empty{display:none}
+@media(min-width:1000px){.suona{max-width:1360px;grid-template-columns:minmax(300px,1fr) minmax(0,min(66%,calc((100svh - 60px)*4/3)));grid-template-rows:auto 1fr;gap:0 48px}.suona .stanza{grid-column:2;grid-row:1/3;align-self:center}.suona .titolo{font-size:clamp(34px,3.2vw,52px)}}
+@media(min-width:1000px) and (max-height:760px){.suona p{font-size:16px;line-height:1.5;margin-bottom:.6em}.nomi{gap:8px;margin-top:14px}.nomi button{min-height:38px;padding:0 14px;font-size:15px}.azioni{margin-top:18px}.azioni .btn{min-height:44px;padding:0 20px}}
+@media(max-width:600px){.nomi{gap:8px;margin-top:0}.nomi button{padding:0 15px;font-size:16px}}
+@media(prefers-reduced-motion:reduce){.onda,.ins[aria-pressed=true] .oro{animation:none}}
 /* sul telefono la foto si stringe sugli strumenti e va da bordo a bordo */
 @media(max-width:700px){.stanza{margin-inline:calc(-1*max(5vw,20px))}.stanza svg{aspect-ratio:1/1.02;border-radius:0}.ins .oro{stroke-width:.55px}.ins .scuro{stroke-width:1.1px}}
 </style>
@@ -56,11 +76,13 @@
 </header>
 
 <main>
-<section class="band">
-  <div class="wrap">
-    <p class="kick">La stanza degli strumenti</p>
-    <h1 class="titolo" style="margin-bottom:.4em">Tocca, ascolta, componi</h1>
-    <p style="color:var(--soft);max-width:36em">Qui ogni strumento a colori suonerà al tocco, e i suoni si potranno sommare per creare il tuo piccolo bagno sonoro. Stiamo preparando le registrazioni.</p>
+<section class="band bagno" style="background:var(--paper2);padding-block:clamp(28px,4vw,56px)">
+  <div class="wrap suona">
+    <div>
+      <p class="kick">Gli strumenti</p>
+      <h1 class="titolo">Tocca, ascolta, componi</h1>
+      <p style="color:var(--soft)">Tocca gli strumenti a colori: ognuno suona per qualche secondo, e i suoni si sommano. Lasciali risuonare insieme e crea il tuo piccolo bagno sonoro.</p>
+    </div>
     <figure class="stanza">
       <svg viewBox="0 0 2048 1536" preserveAspectRatio="xMidYMid slice" role="group" aria-label="I miei strumenti: in bianco e nero la sala, a colori quelli che si potranno suonare">
         <defs><mask id="asta" maskUnits="userSpaceOnUse" x="0" y="0" width="2048" height="1536"><rect width="2048" height="1536" fill="#fff"/><polygon points="1566,1130 1584,1130 1569,1340 1551,1340" fill="#000"/></mask></defs>
@@ -74,19 +96,22 @@
         <g class="ins" data-id="shruti" tabindex="0" role="button" aria-pressed="false" aria-label="Shruti box"><polygon class="tocco" points="339,1154 374,1144 400,1163 466,1214 470,1242 480,1378 448,1392 430,1380 354,1304 352,1286 337,1248 329,1216 302,1185 309,1181 344,1200"/><polygon class="scuro" points="339,1154 374,1144 400,1163 466,1214 470,1242 480,1378 448,1392 430,1380 354,1304 352,1286 337,1248 329,1216 302,1185 309,1181 344,1200"/><polygon class="oro" points="339,1154 374,1144 400,1163 466,1214 470,1242 480,1378 448,1392 430,1380 354,1304 352,1286 337,1248 329,1216 302,1185 309,1181 344,1200"/></g>
         <g class="ins" data-id="kalimba" tabindex="0" role="button" aria-pressed="false" aria-label="Kalimba"><polygon class="tocco" points="772,1420 773,1417 773,1413 774,1410 776,1406 779,1403 782,1399 788,1394 794,1388 800,1384 805,1381 811,1379 816,1377 822,1376 829,1375 835,1375 840,1374 845,1375 850,1375 855,1377 859,1379 862,1381 866,1385 868,1388 870,1392 871,1397 871,1401 872,1406 872,1412 872,1417 872,1422 871,1427 870,1431 868,1435 865,1439 862,1443 858,1446 853,1450 847,1454 841,1458 835,1460 829,1463 822,1464 817,1465 811,1466 806,1466 801,1465 796,1464 791,1463 787,1461 783,1458 780,1456 777,1453 775,1450 774,1446 773,1442 772,1437 772,1432 772,1428 772,1424"/><polygon class="scuro" points="772,1420 773,1417 773,1413 774,1410 776,1406 779,1403 782,1399 788,1394 794,1388 800,1384 805,1381 811,1379 816,1377 822,1376 829,1375 835,1375 840,1374 845,1375 850,1375 855,1377 859,1379 862,1381 866,1385 868,1388 870,1392 871,1397 871,1401 872,1406 872,1412 872,1417 872,1422 871,1427 870,1431 868,1435 865,1439 862,1443 858,1446 853,1450 847,1454 841,1458 835,1460 829,1463 822,1464 817,1465 811,1466 806,1466 801,1465 796,1464 791,1463 787,1461 783,1458 780,1456 777,1453 775,1450 774,1446 773,1442 772,1437 772,1432 772,1428 772,1424"/><polygon class="oro" points="772,1420 773,1417 773,1413 774,1410 776,1406 779,1403 782,1399 788,1394 794,1388 800,1384 805,1381 811,1379 816,1377 822,1376 829,1375 835,1375 840,1374 845,1375 850,1375 855,1377 859,1379 862,1381 866,1385 868,1388 870,1392 871,1397 871,1401 872,1406 872,1412 872,1417 872,1422 871,1427 870,1431 868,1435 865,1439 862,1443 858,1446 853,1450 847,1454 841,1458 835,1460 829,1463 822,1464 817,1465 811,1466 806,1466 801,1465 796,1464 791,1463 787,1461 783,1458 780,1456 777,1453 775,1450 774,1446 773,1442 772,1437 772,1432 772,1428 772,1424"/></g>
       </svg>
-      <figcaption id="nomeStr" aria-live="polite">Tocca uno strumento a colori</figcaption>
     </figure>
-    <div class="inst">
-      <div><b>Grande Gong</b><span>Sample di 10 s</span></div>
-      <div><b>Gong martellato</b><span>Sample di 10 s</span></div>
-      <div><b>Gong a cerchi</b><span>Sample di 10 s</span></div>
-      <div><b>Gong piccolo</b><span>Sample di 10 s</span></div>
-      <div><b>Tamburo sciamanico</b><span>Sample di 10 s</span></div>
-      <div><b>Shruti box</b><span>Sample di 10 s</span></div>
-      <div><b>Fujara</b><span>Sample di 10 s</span></div>
-      <div><b>Kalimba</b><span>Sample di 10 s</span></div>
+    <div>
+      <ul class="nomi" aria-label="Strumenti">
+        <li><button type="button" data-suona="grande" aria-pressed="false">Grande Gong</button></li>
+        <li><button type="button" data-suona="martellato" aria-pressed="false">Gong martellato<small>prova</small></button></li>
+        <li><button type="button" data-suona="cerchi" aria-pressed="false">Gong a cerchi<small>prova</small></button></li>
+        <li><button type="button" data-suona="piccolo" aria-pressed="false">Gong piccolo<small>prova</small></button></li>
+        <li><button type="button" data-suona="tamburo" aria-pressed="false">Tamburo sciamanico<small>prova</small></button></li>
+        <li><button type="button" data-suona="shruti" aria-pressed="false">Shruti box<small>prova</small></button></li>
+        <li><button type="button" data-suona="fujara" aria-pressed="false">Fujara<small>prova</small></button></li>
+        <li><button type="button" data-suona="kalimba" aria-pressed="false">Kalimba<small>prova</small></button></li>
+      </ul>
+      <p class="avviso" id="avviso" role="status"></p>
+      <div class="azioni"><button class="btn ghost" type="button" id="silenzio" disabled>Torna al silenzio</button><a class="btn" href="index.html#date">Vedi le prossime date</a></div>
+      <p style="color:var(--soft);margin:22px 0 0">Con le cuffie senti meglio le vibrazioni più profonde.</p>
     </div>
-    <p style="margin-top:40px"><a class="btn" href="index.html#date">Vedi le prossime date</a></p>
   </div>
 </section>
 </main>
@@ -110,9 +135,61 @@
 <script src="menu.js?v=358eedde"></script>
 <script>
 {
-  const cap=document.getElementById('nomeStr'),ins=[...document.querySelectorAll('.ins')],svg=document.querySelector('.stanza svg');
-  const scegli=g=>{const on=g.getAttribute('aria-pressed')!=='true';ins.forEach(x=>x.setAttribute('aria-pressed','false'));g.setAttribute('aria-pressed',String(on));cap.textContent=on?g.getAttribute('aria-label'):'Tocca uno strumento a colori';};
-  ins.forEach(g=>{g.addEventListener('click',()=>scegli(g));g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();scegli(g);}});});
+  /* ogni strumento suona una volta al tocco; più strumenti si sommano; un secondo tocco lo spegne in dissolvenza */
+  const FILE={
+    grande:'media/suoni/grande.mp3',
+    martellato:'media/suoni/martellato.mp3',
+    cerchi:'media/suoni/cerchi.mp3',
+    piccolo:'media/suoni/piccolo.mp3',
+    tamburo:'media/suoni/tamburo.mp3',
+    shruti:'media/suoni/shruti.mp3',
+    fujara:'media/suoni/fujara.mp3',
+    kalimba:'media/suoni/kalimba.mp3'
+  };
+  const svg=document.querySelector('.stanza svg'),ferma=document.getElementById('silenzio'),avviso=document.getElementById('avviso');
+  const attivi={},dati={},NS='http://www.w3.org/2000/svg';
+  let ctx,uscita;
+  const accendi=()=>{
+    if(!ctx){
+      if(navigator.audioSession)navigator.audioSession.type='playback'; /* iPhone: si sente anche con il tasto silenzioso */
+      ctx=new (window.AudioContext||window.webkitAudioContext)();
+      const c=ctx.createDynamicsCompressor();c.threshold.value=-12;c.knee.value=18;c.ratio.value=5;c.attack.value=.01;c.release.value=.3;
+      uscita=ctx.createGain();uscita.gain.value=.9;uscita.connect(c);c.connect(ctx.destination);
+    }
+    if(ctx.state!=='running')ctx.resume();
+  };
+  const scarica=k=>dati[k]=dati[k]||fetch(FILE[k]).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer();}).catch(e=>{delete dati[k];throw e;});
+  const decodifica=b=>new Promise((si,no)=>{const p=ctx.decodeAudioData(b.slice(0),si,no);if(p&&p.catch)p.catch(no);});
+  const segna=(k,on)=>{
+    const g=svg.querySelector(`.ins[data-id="${k}"]`),b=document.querySelector(`[data-suona="${k}"]`);
+    g.setAttribute('aria-pressed',String(on));b.setAttribute('aria-pressed',String(on));
+    g.querySelectorAll('.onda').forEach(x=>x.remove());
+    if(on){
+      const q=g.querySelector('.oro').getBBox(),r=Math.max(60,Math.min(q.width,q.height)/2);
+      for(let i=0;i<3;i++){const c=document.createElementNS(NS,'circle');c.setAttribute('class','onda');c.setAttribute('cx',q.x+q.width/2);c.setAttribute('cy',q.y+q.height/2);c.setAttribute('r',r);g.appendChild(c);}
+    }
+    ferma.disabled=!Object.keys(attivi).length;
+  };
+  const spegni=(k,s=.8)=>{
+    const v=attivi[k];if(!v)return;delete attivi[k];
+    if(v.g){const t=ctx.currentTime;v.g.gain.setValueAtTime(1,t);v.g.gain.linearRampToValueAtTime(0,t+s);v.s.stop(t+s+.05);}
+    segna(k,false);
+  };
+  const suona=async k=>{
+    accendi();if(attivi[k])return spegni(k);
+    const v=attivi[k]={};avviso.textContent='';segna(k,true);
+    try{
+      const b=await decodifica(await scarica(k));if(attivi[k]!==v)return;
+      v.s=ctx.createBufferSource();v.g=ctx.createGain();v.s.buffer=b;v.s.connect(v.g);v.g.connect(uscita);
+      v.s.onended=()=>{if(attivi[k]===v){delete attivi[k];segna(k,false);}};
+      v.s.start();
+    }catch(e){if(attivi[k]===v){delete attivi[k];segna(k,false);}avviso.textContent='Il suono non si è caricato. Controlla la connessione e tocca di nuovo.';}
+  };
+  svg.querySelectorAll('.ins').forEach(g=>{g.addEventListener('click',()=>suona(g.dataset.id));g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();suona(g.dataset.id);}});});
+  document.querySelectorAll('[data-suona]').forEach(b=>b.addEventListener('click',()=>suona(b.dataset.suona)));
+  ferma.addEventListener('click',()=>Object.keys(attivi).forEach(k=>spegni(k,2.5)));
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)Object.keys(attivi).forEach(k=>spegni(k,.4));});
+  addEventListener('load',()=>setTimeout(()=>Object.keys(FILE).forEach(k=>scarica(k).catch(()=>{})),600)); /* così al primo tocco il suono è pronto */
   const mq=matchMedia('(max-width:700px)'),vista=()=>svg.setAttribute('viewBox',mq.matches?'285 85 1400 1428':'0 0 2048 1536');
   mq.addEventListener('change',vista);vista();
 }
