@@ -79,6 +79,8 @@
       var img=box.querySelector('img');if(img&&img.closest('.brand')!==h.closest('.brand'))img=null;
       if(img){img.style.width=img.style.height=img.style.marginBottom='';}
       var base=parseFloat(getComputedStyle(h).fontSize), full=box.getBoundingClientRect().width;
+      /* sottopagine da computer: la larghezza è quella data dal CSS, uguale alla pagina principale */
+      var br=h.closest('.brand');if(br&&getComputedStyle(br).getPropertyValue('--come-home').trim())full=br.getBoundingClientRect().width;
       var need=svg.getBoundingClientRect().width, iw=0;
       /* su computer il logo è alto come la R e cresce con lei; su telefono ha la misura del CSS */
       if(img)iw=tel?img.getBoundingClientRect().width:svg.rHeight;

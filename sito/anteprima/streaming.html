@@ -11,13 +11,13 @@
 body{min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
 main{flex:1;display:grid}
 .stream{position:relative;isolation:isolate;overflow:hidden;background:var(--night);color:#f1e7d6;display:grid;place-items:center;text-align:center;min-height:480px;padding:clamp(72px,9vw,120px) max(5vw,20px)}
-.piatto{position:absolute;inset:0;width:100%;height:100%;z-index:-2;object-fit:cover;object-position:center;pointer-events:none;background:url(media/cimatica-piatto.jpg) center/cover no-repeat;opacity:.34;-webkit-mask-image:linear-gradient(180deg,transparent,#000 14%);mask-image:linear-gradient(180deg,transparent,#000 14%)}
+.piatto{position:absolute;inset:0;width:100%;height:100%;z-index:-2;object-fit:cover;object-position:center;pointer-events:none;background:url(../media/cimatica-piatto.jpg) center/cover no-repeat;opacity:.34;-webkit-mask-image:linear-gradient(180deg,transparent,#000 14%);mask-image:linear-gradient(180deg,transparent,#000 14%)}
 .stream::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(min(620px,75vw) 330px at 50% 50%,rgba(20,14,10,.86) 35%,rgba(20,14,10,0) 100%)}
 .stream .testo{max-width:37em}
 .stream h1{margin-bottom:.45em}
 .stream p{font-size:18px;line-height:1.65;margin:0 auto;color:#e6dac5}
 .stream .primo{font-size:clamp(21px,2vw,25px);line-height:1.4;color:var(--bronze);margin-bottom:1em;text-wrap:balance}
-@media(max-width:760px){.piatto{opacity:.46;background-image:url(media/cimatica-piatto-tel.jpg)}.stream::after{background:radial-gradient(95vw 330px at 50% 50%,rgba(20,14,10,.88) 45%,rgba(20,14,10,.25) 100%)}}
+@media(max-width:760px){.piatto{opacity:.46;background-image:url(../media/cimatica-piatto-tel.jpg)}.stream::after{background:radial-gradient(95vw 330px at 50% 50%,rgba(20,14,10,.88) 45%,rgba(20,14,10,.25) 100%)}}
 </style>
 <link rel="stylesheet" href="style.css?v=d81bc277">
 </head>
@@ -55,7 +55,7 @@ main{flex:1;display:grid}
 
 <main>
 <section class="stream">
-  <video class="piatto" id="piatto" autoplay muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1"><source src="media/cimatica-piatto-tel.mp4" type="video/mp4" media="(max-width:760px)"><source src="media/cimatica-piatto.mp4" type="video/mp4"></video>
+  <video class="piatto" id="piatto" autoplay muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1"><source src="../media/cimatica-piatto-tel.mp4" type="video/mp4" media="(max-width:760px)"><source src="../media/cimatica-piatto.mp4" type="video/mp4"></video>
   <div class="testo">
     <h1 class="titolo">Streaming</h1>
     <p class="primo">Si tratta di un progetto sperimentale in corso di costruzione.</p>

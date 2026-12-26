@@ -19,7 +19,7 @@
   /* a destra di ogni voce di Bagni sonori: il logo per la pagina principale, il ritratto per "Chi conduce", per le altre gli stessi simboli dei riquadri in fondo alla pagina principale */
   const segni={
     index:'<img src="../media/logo-160.png" alt="" width="48" height="48">',
-    chi:'<img src="media/dario-menu.jpg" alt="" width="48" height="48">',
+    chi:'<img src="../media/dario-menu.jpg" alt="" width="48" height="48">',
     sessioni:'<svg viewBox="5 4 29 29"><path d="M20 20c0-2 3-2 3 1 0 4-7 4-7-1 0-7 11-7 11 1 0 9-15 9-15-1C12 9 31 9 31 21c0 14-23 14-23-1C8 11 13 6 20 6"/></svg>',
     onde:'<svg viewBox="0 0 64 36"><path d="M2 18q7.5-20 15 0t15 0 15 0 15 0"/></svg>',
     ruota:'<svg viewBox="0 0 64 36"><path d="M2 18h9M19 18h9M36 18h9M53 18h9"/><circle cx="15" cy="18" r="4" fill="currentColor"/><circle cx="32" cy="18" r="4"/><circle cx="49" cy="18" r="4" fill="currentColor"/></svg>',
