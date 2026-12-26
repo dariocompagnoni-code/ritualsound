@@ -334,3 +334,14 @@ details p{color:var(--soft);padding-bottom:12px}
 .segno svg{width:60px;height:34px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linejoin:round;overflow:visible;opacity:.85}
 .segno svg[viewBox="5 4 29 29"]{height:40px}
 .segno img{width:48px;height:48px;border-radius:50%;object-fit:cover;display:block}
+/* computer: nelle sottopagine la scritta Ritual Sound è grande come in Bagni sonori (stessa larghezza della colonna accanto al video) e il menu le sta a destra */
+@media(min-width:900px){
+.sub .brand{--come-home:1;flex:none;font-size:60px;width:calc(100vw - min(50vw,(max(min(100svh,920px),540px) + 50px)*.8) - 56px)}
+.sub .top{flex-wrap:nowrap;gap:28px}
+.sub .nav{flex-wrap:nowrap;gap:0 16px;white-space:nowrap}
+}
+@media(min-width:1200px){.sub .brand{width:calc(100vw - min(56vw,(max(min(100svh,920px),540px) + 50px)*.8) - 64px)}}
+/* titoli delle sottopagine: da computer grandi come "Il suono come portale" */
+.titolo{font-size:clamp(40px,5vw,68px);text-wrap:balance}
+@media(min-width:900px) and (max-width:1199px){.titolo{font-size:42px}}
+@media(min-width:1200px) and (max-height:760px){.titolo{font-size:min(68px,4.5vw)}}
