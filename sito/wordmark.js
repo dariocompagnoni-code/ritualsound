@@ -7,8 +7,9 @@
    Gli effetti sono proporzionati al corpo del testo, così restano uguali a ogni dimensione. */
 (function(){
   var NS='http://www.w3.org/2000/svg', n=0;
-  var STD={color:'#f2b62a',overlay:.35,bevel:5/158.6,stroke:1/158.6,angle:114,hi:.75,sh:.75,sy:1.45,syTel:1.85,grow:1.3};
-  /* sy: allungamento in verticale delle lettere (syTel: su telefono); grow: quanto può crescere per riempire la larghezza disponibile */
+  var STD={color:'#f2b62a',overlay:.35,bevel:5/158.6,stroke:1/158.6,angle:114,hi:.75,sh:.75,sy:1,syTel:1.18,grow:2.2};
+  /* sy: allungamento in verticale delle lettere (syTel: su telefono); grow: quanto può crescere per riempire la larghezza disponibile.
+     Valori scelti per Almendra Bold: con un altro font vanno ritarati */
 
   function mix(hex,to,t){
     var c=parseInt(hex.slice(1),16),r=c>>16,g=c>>8&255,b=c&255;

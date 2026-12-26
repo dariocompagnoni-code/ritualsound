@@ -244,8 +244,8 @@ details p{color:var(--soft);padding-bottom:12px}
 @media(max-width:600px){.brand{font-size:46px}}
 .brand .word{display:block;line-height:1}
 .brand .word svg{display:block}
-@font-face{font-family:'Goblin One';src:url(media/fonts/goblin-one.woff2) format('woff2');font-display:swap}
-.brand{font-family:'Goblin One','Rozha One',serif}
+@font-face{font-family:'Almendra';src:url(media/fonts/almendra-bold.woff2) format('woff2');font-display:swap}
+.brand{font-family:'Almendra','Rozha One',serif}
 .brand .word{letter-spacing:0}
 /* computer: wordmark.js dà al logo l'altezza della R; i due poggiano sulla stessa linea. Telefono: logo un po' più piccolo per dare spazio alla scritta */
 @media(min-width:601px){.brand{align-items:flex-end;min-height:0}}
