@@ -298,5 +298,5 @@ details p{color:var(--soft);padding-bottom:12px}
 #dropLive a[href*="apura"] b,.proj[href*="apura"] b{font-family:'Share Tech Mono','Jost',monospace;text-transform:uppercase;letter-spacing:.03em}
 #dropLive a[href*="aani"] b{font-size:20px}
 #dropLive a[href*="apura"] b{font-size:18px;letter-spacing:.01em;white-space:nowrap}
-/* telefono: cimatica di apertura più lontana (-30%) e più veloce (+50%) nella stessa area, cerchio delle FAQ più veloce (+50%) */
-@media(max-width:560px){.cimv{object-position:left center;background:url(media/cimatica-telefono.jpg) left center/cover no-repeat}.faqbg i{animation-duration:67.3s}}
+/* telefono: cimatica di apertura più lontana (due volte -30%) e più veloce (1,725 volte) nella stessa area, cerchio delle FAQ più veloce (+50%, poi due volte +30%) */
+@media(max-width:560px){.cimv{object-position:left center;background:url(media/cimatica-telefono.jpg) left center/cover no-repeat}.faqbg i{animation-duration:39.8s}}
