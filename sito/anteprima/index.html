@@ -8,7 +8,7 @@
 <meta name="robots" content="noindex,nofollow">
 <title>Anteprima: Ritual Sound – Bagni sonori</title>
 <link rel="icon" href="../media/logo-160.png">
-<link rel="stylesheet" href="style.css?v=a24c5823">
+<link rel="stylesheet" href="style.css?v=57c58dd8">
 <style>
 /* VOICE occasion, hushed: a sound healer's own site
    IDEA the gong itself: bronze light on dark wood, rings spreading from a strike
@@ -67,7 +67,16 @@
       <p class="nexth">Prossime date</p>
       <div class="events" id="events"></div>
       <button class="more" id="more" type="button" hidden>Tutte le date</button>
-      <p class="hnote">Prenotazione necessaria, posti limitati. Cerchi un viaggio solo per te? <a href="sessioni.html" style="color:var(--bronze)">Sessioni individuali</a><br>Vuoi sapere delle prossime date? <a href="#liste" style="color:var(--bronze)">Iscriviti alla lista WhatsApp</a></p>
+      <div class="avvisi" id="liste">
+        <button class="btn avvisibtn" id="avvisiBtn" type="button" aria-expanded="false" aria-controls="avvisi">Ricevi via WhatsApp le prossime date<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="avvisibox" id="avvisi" hidden>
+          <p>Quando c'è un nuovo bagno sonoro ti avviso con un messaggio su WhatsApp. Ho due liste, divise per zona: scegli quella più vicina a te e invia il messaggio che trovi già scritto.</p>
+          <div class="listebtns"><a class="btn" href="https://wa.me/393290065098?text=Ciao%20Dario%2C%20vorrei%20iscrivermi%20alla%20lista%20WhatsApp%20di%20Piacenza%20per%20ricevere%20le%20date%20dei%20prossimi%20bagni%20sonori.%20Mi%20chiamo%20">Lista di Piacenza</a><a class="btn" href="https://wa.me/393290065098?text=Ciao%20Dario%2C%20vorrei%20iscrivermi%20alla%20lista%20WhatsApp%20di%20Ivrea%20per%20ricevere%20le%20date%20dei%20prossimi%20bagni%20sonori.%20Mi%20chiamo%20">Lista di Ivrea</a></div>
+          <p><b>Salva il mio numero in rubrica:</b> se non ce l'hai, WhatsApp non ti consegna i miei avvisi.</p>
+          <p><b>Puoi toglierti dalla lista in qualsiasi momento,</b> semplicemente scrivendomi. Gli altri iscritti non vedono il tuo numero.</p>
+        </div>
+      </div>
+      <p class="hnote">Prenotazione necessaria, posti limitati. Cerchi un viaggio solo per te? <a href="sessioni.html" style="color:var(--bronze)">Sessioni individuali</a></p>
     </div>
   </div>
 </header>
@@ -183,15 +192,6 @@
   </div>
 </section>
 
-<section class="band dark center" id="liste">
-  <div class="wrap" style="max-width:760px">
-    <h2>Ricevi le prossime date</h2>
-    <p>Quando c'è un nuovo bagno sonoro avviso i miei compagni di viaggio con un messaggio su WhatsApp. Ho due liste: scegli quella più vicina a te e invia il messaggio che trovi già scritto.</p>
-    <div class="listebtns"><a class="btn" href="https://wa.me/393290065098?text=Ciao%20Dario%2C%20vorrei%20iscrivermi%20alla%20lista%20WhatsApp%20di%20Piacenza%20per%20ricevere%20le%20date%20dei%20prossimi%20bagni%20sonori.%20Mi%20chiamo%20">Lista di Piacenza</a><a class="btn" href="https://wa.me/393290065098?text=Ciao%20Dario%2C%20vorrei%20iscrivermi%20alla%20lista%20WhatsApp%20di%20Ivrea%20per%20ricevere%20le%20date%20dei%20prossimi%20bagni%20sonori.%20Mi%20chiamo%20">Lista di Ivrea</a></div>
-    <p class="lnota">Salva anche il mio numero in rubrica: WhatsApp consegna questi avvisi solo a chi ce l'ha. Gli altri iscritti non vedono il tuo numero, e per uscire dalla lista basta scrivermelo.</p>
-  </div>
-</section>
-
 <section class="band dark center" id="contatti" style="padding-top:clamp(18px,3vw,40px)">
   <div class="wrap" style="max-width:760px">
     <img class="biglogo" src="../media/logo.png" alt="Logo Ritual Sound" width="140" height="140" loading="lazy">
@@ -298,6 +298,15 @@
     .then(r=>r.ok?r.text():Promise.reject())
     .then(t=>{const rows=parseCSV(t);if(rows.length)show(rows,false)})
     .catch(()=>{});
+
+  /* tendina delle liste WhatsApp */
+  const ab=document.getElementById('avvisiBtn'),ax=document.getElementById('avvisi');
+  const apri=si=>{ax.hidden=!si;ab.setAttribute('aria-expanded',String(si));
+    if(si){const r=ax.getBoundingClientRect(),giu=r.bottom+16-innerHeight;
+      if(giu>0)scrollBy({top:Math.min(giu,ab.getBoundingClientRect().top-16),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}};
+  ab.addEventListener('click',()=>apri(ax.hidden));
+  document.addEventListener('click',e=>{if(!ax.hidden&&!e.target.closest('#liste'))apri(false);});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!ax.hidden){apri(false);ab.focus();}});
 
   /* sound switch */
   const v=document.getElementById('film'),b=document.getElementById('sound'),l=document.getElementById('soundLabel');
