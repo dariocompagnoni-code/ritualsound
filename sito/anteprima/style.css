@@ -389,3 +389,10 @@ details p{color:var(--soft);padding-bottom:12px}
 .cinema-chiudi:focus-visible,.cinema-fuori:focus-visible{outline:2px solid #d9ae6a;outline-offset:3px}
 .cinema-aperto{overflow:hidden}
 @media(max-width:600px){.cinema-box{padding:16px 10px}.cinema-nome{font-size:17px}.cinema-chiudi{padding:0 16px}}
+
+/* iscrizione alle liste WhatsApp */
+#liste{padding-bottom:clamp(14px,2vw,28px)}
+.listebtns{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 24px;margin:26px 0 20px}
+.listebtns .btn{min-width:200px}
+.lnota{font-size:15px;color:#bfb09a;max-width:600px;margin-left:auto;margin-right:auto}
+@media(max-width:560px){.listebtns{display:grid;grid-template-columns:1fr 1fr;gap:10px}.listebtns .btn{min-width:0;padding:0 8px;letter-spacing:.02em}}
