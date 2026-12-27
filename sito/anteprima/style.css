@@ -392,6 +392,7 @@ details p{color:var(--soft);padding-bottom:12px}
 
 /* iscrizione alle liste WhatsApp: pulsante con tendina sotto le date */
 .avvisi{position:relative;z-index:6;margin:16px 0 0}
+.avvisibtn span{display:inline;font:inherit;color:inherit}
 .avvisibtn svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
 .avvisibtn[aria-expanded="true"] svg{transform:rotate(180deg)}
 .avvisibox{position:absolute;top:calc(100% + 8px);left:0;width:min(520px,100%);background:#1d1510;border:1px solid rgba(217,174,106,.45);border-radius:8px;padding:20px 22px;box-shadow:0 18px 40px rgba(0,0,0,.45)}
@@ -401,4 +402,4 @@ details p{color:var(--soft);padding-bottom:12px}
 .avvisibox b{font:500 16px/1.5 'Jost',sans-serif;color:var(--bronze)}
 .listebtns{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
 .listebtns .btn{padding:0 8px;letter-spacing:.03em}
-@media(max-width:560px){.avvisibtn{width:100%;padding:0 14px;letter-spacing:.02em}.avvisibox{padding:18px 16px}}
+@media(max-width:560px){.avvisibtn{width:100%;min-height:60px;padding:8px 14px;letter-spacing:.02em;line-height:1.35}.avvisibtn>span>span{display:block}.avvisibox{padding:18px 16px}}
