@@ -16,7 +16,7 @@
     return d;
   };
   const apri=a=>{
-    const d=finestra=finestra||crea(),id=idDi(a.href),v=a.parentElement.querySelector('.vcap'),nome=v?v.firstChild.textContent.trim():'Video';
+    const d=finestra=finestra||crea(),id=idDi(a.href),v=a.parentElement.querySelector('.vcap'),nome=a.dataset.video||(v?v.firstChild.textContent.trim():'Video');
     const f=document.createElement('iframe');
     f.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&playsinline=1&rel=0&hl=it';
     f.title=nome;f.allow='autoplay; encrypted-media; fullscreen; picture-in-picture';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';
@@ -29,6 +29,11 @@
   if(window.HTMLDialogElement)document.querySelectorAll('a.yt:not([data-fuori])').forEach(a=>{
     if(!idDi(a.href))return;
     a.setAttribute('aria-label',(a.getAttribute('aria-label')||'').replace('Guarda su YouTube','Guarda il video'));a.setAttribute('aria-haspopup','dialog');
-    a.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;e.preventDefault();apri(a);});
+  });
+  /* vale anche per i pulsanti creati dopo, come quelli dell'archivio (a[data-video]="titolo") */
+  if(window.HTMLDialogElement)document.addEventListener('click',e=>{
+    const a=e.target.closest('a.yt:not([data-fuori]),a[data-video]');
+    if(!a||!idDi(a.href)||e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;
+    e.preventDefault();apri(a);
   });
 }

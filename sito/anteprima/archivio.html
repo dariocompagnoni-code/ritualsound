@@ -269,14 +269,14 @@
       media.appendChild(gal);
     }
     const acts=document.getElementById('dActs');acts.textContent='';
-    if(e.video&&/^https:\/\/(www\.)?(youtu\.be|youtube\.com)\//.test(e.video)){const a=document.createElement('a');a.className='btn';a.href=e.video;a.textContent='Guarda il video su YouTube';acts.appendChild(a);}
+    if(e.video&&/^https:\/\/(www\.)?(youtu\.be|youtube\.com)\//.test(e.video)){const a=document.createElement('a');a.className='btn';a.href=e.video;a.dataset.video=e.titolo||'Video';a.textContent='Guarda il video';acts.appendChild(a);}
     const back=document.createElement('button');back.type='button';back.className='btn ghost';back.textContent="Torna all'archivio";back.onclick=close;acts.appendChild(back);
     dlg.hidden=false;document.body.style.overflow='hidden';dlg.scrollTop=0;document.getElementById('dClose').focus();
   }
   function close(){dlg.querySelectorAll('video').forEach(v=>v.pause());dlg.hidden=true;document.body.style.overflow='';if(lastFocus)lastFocus.focus();}
   document.getElementById('dClose').addEventListener('click',close);
   dlg.addEventListener('click',e=>{if(e.target===dlg)close();});
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!dlg.hidden)close();});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!dlg.hidden&&!document.querySelector('dialog[open]'))close();});
 
   function show(list){
     ALL=prep(list);
@@ -294,6 +294,7 @@
 }
 </script>
 <script src="menu.js?v=358eedde"></script>
+<script src="video.js?v=6a41fca0"></script>
 <script src="wordmark.js?v=0875225f"></script>
 </body>
 </html>
