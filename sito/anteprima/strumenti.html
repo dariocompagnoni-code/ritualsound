@@ -15,16 +15,16 @@
 .stanza polygon{vector-effect:non-scaling-stroke;stroke-linejoin:round}
 /* invito alle cuffie: fascia sopra la foto, da computer dentro la parete vuota in alto a sinistra */
 .stanza{position:relative}
-.cuffie{display:flex;align-items:center;justify-content:center;gap:16px;padding:14px 20px;background:var(--night);color:#f1e7d6;border-radius:6px 6px 0 0}
-.segnocuffie{flex:none;width:60px;height:60px;fill:none;stroke:var(--bronze);stroke-width:2.6;stroke-linecap:round}
+.cuffie{display:flex;align-items:center;justify-content:center;gap:14px;padding:6px 20px;background:var(--night);color:#f1e7d6;border-radius:6px 6px 0 0}
+.segnocuffie{flex:none;width:48px;height:48px;fill:none;stroke:var(--bronze);stroke-width:2.6;stroke-linecap:round}
 .segnocuffie rect,.segnocuffie .cuore{fill:var(--bronze)}
 .segnocuffie .giro{stroke-width:1.6;animation:giro 3s ease-in-out infinite}
 .segnocuffie .giro+.giro{animation-delay:-.5s}
 @keyframes giro{50%{opacity:.3}}
 .cuffie b{display:block;font:400 27px/1.1 'Rozha One',Georgia,serif;color:var(--bronze)}
 @media(max-width:1199px){.stanza>svg{border-radius:0 0 6px 6px}}
-@media(max-width:700px){.cuffie{border-radius:0;justify-content:flex-start;padding:14px max(5vw,20px)}}
-@media(min-width:1200px){.cuffie{position:absolute;top:0;left:0;gap:14px;padding:10px 20px 10px 14px;border-radius:6px 0 14px 0;max-width:52%;pointer-events:none}.segnocuffie{width:52px;height:52px}.cuffie b{font-size:25px}}
+@media(max-width:700px){.cuffie{border-radius:0;justify-content:flex-start;padding:6px max(5vw,20px)}}
+@media(min-width:1200px){.cuffie{position:absolute;top:0;left:0;gap:12px;padding:4px 20px 4px 12px;border-radius:6px 0 14px 0;max-width:52%;pointer-events:none}.segnocuffie{width:46px;height:46px}.cuffie b{font-size:25px}}
 @media(prefers-reduced-motion:reduce){.segnocuffie .giro{animation:none}}
 .ins{cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent}
 .ins .tocco{fill:transparent;stroke:transparent;stroke-width:18px;pointer-events:all}
