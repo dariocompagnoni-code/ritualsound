@@ -25,10 +25,7 @@
 .afoto{display:grid;gap:22px;margin-top:22px}
 .afoto img{display:block;width:100%;height:auto;border-radius:6px}
 .acred{margin:12px 0 0;color:#cdbfa8;font-size:14px}
-.tour{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px;margin-top:34px}
-.tour img{width:100%;height:auto;display:block;border-radius:6px}
-.tour .col{display:grid;gap:24px;align-content:start}
-@media(min-width:930px){.tour>img{height:100%;min-height:0;object-fit:cover}}
+.tamburi{margin-top:34px;aspect-ratio:16/9;object-fit:cover}
 .years{background:rgba(10,16,36,.86);border-radius:8px;padding:28px 0;box-shadow:0 0 0 18px rgba(10,16,36,.86);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:40px 44px;margin-top:34px}
 .years h3{font-size:46px;color:var(--bronze);margin-bottom:12px}
 .years ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--bronze)}
@@ -172,8 +169,15 @@
   <div class="wrap">
     <p class="kick">2023</p>
     <h2>I primi live</h2>
-    <p style="color:#cdbfa8;max-width:38em">Quattro registrazioni caricate su YouTube a luglio 2023, quasi tutte sul <a href="https://www.youtube.com/@Apuratribalvibes" style="color:var(--bronze)">canale di Apura</a>.</p>
+    <p style="color:#cdbfa8;max-width:38em">Il primo video, attorno al fuoco, e quattro registrazioni caricate su YouTube a luglio 2023, quasi tutte sul <a href="https://www.youtube.com/@Apuratribalvibes" style="color:var(--bronze)">canale di Apura</a>.</p>
     <div class="videos">
+      <div>
+        <a class="yt" href="https://www.facebook.com/100092087153127/videos/1201274570564211/" aria-label="Guarda su Facebook: Apura, Fujara, 2023, il primo video degli Apura">
+          <img src="../media/live/apura-falo.jpg" alt="Musicisti di Apura che suonano di notte alla luce del fuoco" loading="lazy">
+          <span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></span>
+        </a>
+        <p class="vcap">Fujara<span>2023, il primo video degli Apura</span></p>
+      </div>
       <div>
         <a class="yt" href="https://youtu.be/vWsvaMz48Wk" aria-label="Guarda su YouTube: Apura, Shokbum, dal vivo al mamacita · 8 minuti">
           <img src="../media/live/apura-shokbum.jpg" alt="Apura dal vivo al Mamacita: djembe in primo piano, congas dietro" loading="lazy">
@@ -210,19 +214,8 @@
   <div class="wrap">
     <p class="kick">Maggio 2023</p>
     <h2>Sardinian Tour 2023</h2>
-    <p style="color:#cdbfa8;max-width:38em">Gli inizi di Apura, dalla <a href="https://www.facebook.com/profile.php?id=100092087153127" style="color:var(--bronze)">pagina Facebook del progetto</a>: i tamburi e una notte attorno al fuoco.</p>
-    <div class="tour">
-      <img src="../media/live/apura-batteria.jpg" width="1269" height="952" alt="La batteria di Apura vista dall'alto: tamburi africani, piatti e rullante su un pavimento a scacchi" loading="lazy">
-      <div class="col videos" style="margin-top:0;grid-template-columns:1fr">
-        <div>
-          <a class="yt" href="https://www.facebook.com/100092087153127/videos/1201274570564211/" aria-label="Guarda su Facebook: Apura, Fujara, attorno al fuoco">
-            <img src="../media/live/apura-falo.jpg" alt="Musicisti di Apura che suonano di notte alla luce del fuoco" loading="lazy">
-            <span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></span>
-          </a>
-          <p class="vcap">Fujara<span>Su Facebook · quasi 3 minuti</span></p>
-        </div>
-      </div>
-    </div>
+    <p style="color:#cdbfa8;max-width:38em">Gli inizi di Apura, dalla <a href="https://www.facebook.com/profile.php?id=100092087153127" style="color:var(--bronze)">pagina Facebook del progetto</a>.</p>
+    <img class="trio tamburi" src="../media/live/apura-batteria.jpg" width="1269" height="952" alt="La batteria di Apura vista dall'alto: tamburi africani, piatti e rullante su un pavimento a scacchi" loading="lazy">
   </div>
 </section>
 
