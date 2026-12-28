@@ -17,9 +17,8 @@
 .apura .dark,.apura header.sub{background:transparent}
 .apura .dark::before{display:none}
 .apura .dark p:not(.kick),.apura .dark h1,.apura .dark h2{text-shadow:0 0 3px #0b0c18,0 0 10px #0b0c18,0 0 22px #0b0c18}
-.apura .videos>div{background:#040408}
-.apura .videos>div::before{opacity:.09}
-.apura .videos>div:hover::before{opacity:.15}
+.apura .videos>div{background:#000}
+.apura .videos>div::before{display:none}
 .ahero{padding-top:clamp(8px,2vw,24px)}
 .ahero h1{margin:0;line-height:0}
 .atitolo{width:min(820px,100%);height:auto;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(transparent,#000 14%,#000 84%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(transparent,#000 14%,#000 84%,transparent);mask-composite:intersect}
@@ -38,7 +37,6 @@
 .years span{color:#cdbfa8;font-size:15px}
 .years b{font:400 22px/1.25 'Rozha One',serif}
 @media(min-width:760px){.afoto{grid-template-columns:1fr 1fr}.videos{grid-template-columns:1fr 1fr}#estate .videos>div:last-child:nth-child(odd){grid-column:1/-1;width:calc(50% - 11px);margin-inline:auto}}
-.videos>div:nth-child(4)::before{background-position:26% calc(100% + 38px),72% calc(100% - 112px),40% calc(100% - 262px),80% calc(100% - 412px)}
 @media(min-width:900px){.sub .nav{margin-left:auto}}
 </style>
 </head>
