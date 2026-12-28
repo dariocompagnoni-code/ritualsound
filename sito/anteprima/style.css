@@ -396,11 +396,12 @@ details p{color:var(--soft);padding-bottom:12px}
 .avvisibtn:hover,.avvisibtn[aria-expanded="true"]{background:#4a3520;border-color:var(--bronze)}
 .avvisibtn svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
 .avvisibtn[aria-expanded="true"] svg{transform:rotate(180deg)}
-.avvisibox{position:absolute;top:calc(100% + 8px);left:0;width:min(520px,100%);background:#1d1510;border:1px solid rgba(217,174,106,.45);border-radius:8px;padding:20px 22px;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.avvisibox{position:absolute;top:calc(100% + 8px);left:0;width:min(520px,100%);background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:20px 22px;box-shadow:0 18px 40px rgba(0,0,0,.5)}
 .avvisibox[hidden]{display:none}
-.avvisibox p{margin:0;font-size:16px;line-height:1.5;color:#e4d8c4}
+.avvisibox p{margin:0;font-size:16px;line-height:1.5;color:var(--ink)}
 .avvisibox p+p{margin-top:10px}
-.avvisibox b{font:500 16px/1.5 'Jost',sans-serif;color:var(--bronze)}
+.avvisibox b{font:500 16px/1.5 'Jost',sans-serif;color:var(--clay)}
 .listebtns{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
-.listebtns .btn{padding:0 8px;letter-spacing:.03em}
+.listebtns .btn{padding:0 8px;letter-spacing:.03em;background:var(--ink);color:var(--paper)}
+.listebtns .btn:hover{background:var(--clay)}
 @media(max-width:560px){.avvisibtn{width:100%;min-height:46px;padding:0 12px;letter-spacing:.02em}.avvisibox{padding:18px 16px}}
