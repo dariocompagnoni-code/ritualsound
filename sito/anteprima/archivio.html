@@ -17,7 +17,8 @@
 .fgroup{display:flex;flex-wrap:wrap;gap:8px}
 .fbtn{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid rgba(217,174,106,.5);background:transparent;color:#f1e7d6;font:400 15px 'Jost',sans-serif;cursor:pointer}
 .fbtn[aria-pressed=true]{background:var(--bronze);color:#1b130d;border-color:var(--bronze)}
-.anote{font:400 22px/1.3 'Rozha One',serif;color:var(--bronze);margin:22px 0 0}
+.anote{color:var(--bronze);margin:clamp(34px,4vw,52px) 0 0}
+.anote:empty{display:none}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:26px 22px;margin-top:34px}
 .card{display:flex;flex-direction:column;text-align:left;padding:0;border:0;background:none;color:inherit;cursor:pointer;font:inherit}
 .cover{position:relative;width:100%;aspect-ratio:3/2;border-radius:6px;overflow:hidden;background:#0e0a07;border:1px solid rgba(241,231,214,.16);transition:border-color .4s,transform .6s}
@@ -108,16 +109,16 @@
   <div class="wrap">
     <p class="kick">Archivio</p>
     <h1 class="titolo" style="margin-bottom:.3em">I viaggi già percorsi</h1>
-    <p style="color:#cdbfa8;max-width:36em">Ogni incontro lascia una traccia: un volantino, qualche immagine, il suono che ha attraversato la sala o il bosco. Qui le raccogliamo, dalla più recente.</p>
+    <p style="color:#cdbfa8;max-width:36em">Ogni incontro lascia una traccia: un volantino, qualche immagine, il suono che ha attraversato la sala o il bosco. Qui le raccolgo, dalla più recente.</p>
     <div class="moments" id="moments" hidden>
       <h2>Momenti dal cammino</h2>
       <div class="mstrip" id="mstrip" tabindex="0" aria-label="Foto e video degli incontri, scorri di lato"></div>
     </div>
+    <h2 class="titolo anote" id="anote"></h2>
     <div class="filters" role="group" aria-label="Filtra gli incontri">
       <div class="fgroup" id="fYear" aria-label="Anno"></div>
       <div class="fgroup" id="fType" aria-label="Ambiente"></div>
     </div>
-    <p class="anote" id="anote"></p>
     <div class="grid" id="grid" aria-live="polite"></div>
     <p style="margin-top:48px;display:flex;flex-wrap:wrap;gap:12px"><a class="btn" href="index.html#date">Vedi le prossime date</a><a class="btn ghost" href="https://www.youtube.com/@dario_ritual_sound">Tutti i video sul canale</a></p>
   </div>
