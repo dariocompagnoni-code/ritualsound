@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Archivio – Ritual Sound</title>
 <link rel="icon" href="media/logo-160.png">
-<link rel="stylesheet" href="style.css?v=ca9cc3af">
+<link rel="stylesheet" href="style.css?v=0df1520d">
 <style>
 /* VOICE quieta, da album dei ricordi
    IDEA una bacheca di locandine: ogni incontro è una scheda che si apre
@@ -16,7 +16,8 @@
 .fgroup{display:flex;flex-wrap:wrap;gap:8px}
 .fbtn{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid rgba(217,174,106,.5);background:transparent;color:#f1e7d6;font:400 15px 'Jost',sans-serif;cursor:pointer}
 .fbtn[aria-pressed=true]{background:var(--bronze);color:#1b130d;border-color:var(--bronze)}
-.anote{font:400 22px/1.3 'Rozha One',serif;color:var(--bronze);margin:22px 0 0}
+.anote{color:var(--bronze);margin:clamp(34px,4vw,52px) 0 0}
+.anote:empty{display:none}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:26px 22px;margin-top:34px}
 .card{display:flex;flex-direction:column;text-align:left;padding:0;border:0;background:none;color:inherit;cursor:pointer;font:inherit}
 .cover{position:relative;width:100%;aspect-ratio:3/2;border-radius:6px;overflow:hidden;background:#0e0a07;border:1px solid rgba(241,231,214,.16);transition:border-color .4s,transform .6s}
@@ -56,7 +57,7 @@
 .mstrip>button:hover,.mstrip>button:focus-visible{border-color:var(--bronze)}
 .mstrip img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s}
 .mstrip>button:hover img{transform:scale(1.05)}
-.mstrip .mcap{position:absolute;left:0;right:0;bottom:0;padding:26px 12px 10px;background:linear-gradient(transparent,rgba(14,10,7,.88));color:#f1e7d6;font-size:13px;text-align:left}
+.mstrip .mcap{font-family:'Jost',sans-serif;line-height:1.3;position:absolute;left:0;right:0;bottom:0;padding:26px 12px 10px;background:linear-gradient(transparent,rgba(14,10,7,.88));color:#f1e7d6;font-size:14px;text-align:left}
 .mstrip .mplay{position:absolute;top:10px;left:10px;width:38px;height:38px;border-radius:50%;background:rgba(23,17,12,.6);border:1px solid rgba(241,231,214,.6);display:grid;place-items:center}
 .mstrip .mplay svg{width:14px;height:14px;fill:#f1e7d6;margin-left:2px}
 .moments[hidden]{display:none}
@@ -107,16 +108,16 @@
   <div class="wrap">
     <p class="kick">Archivio</p>
     <h1 class="titolo" style="margin-bottom:.3em">I viaggi già percorsi</h1>
-    <p style="color:#cdbfa8;max-width:36em">Ogni incontro lascia una traccia: un volantino, qualche immagine, il suono che ha attraversato la sala o il bosco. Qui le raccogliamo, dalla più recente.</p>
+    <p style="color:#cdbfa8;max-width:36em">Ogni incontro lascia una traccia: un volantino, qualche immagine, il suono che ha attraversato la sala o il bosco. Qui le raccolgo, dalla più recente.</p>
     <div class="moments" id="moments" hidden>
-      <h2>Momenti dal cammino</h2>
+      <h2>Archivio fotografico</h2>
       <div class="mstrip" id="mstrip" tabindex="0" aria-label="Foto e video degli incontri, scorri di lato"></div>
     </div>
+    <h2 class="titolo anote" id="anote"></h2>
     <div class="filters" role="group" aria-label="Filtra gli incontri">
       <div class="fgroup" id="fYear" aria-label="Anno"></div>
       <div class="fgroup" id="fType" aria-label="Ambiente"></div>
     </div>
-    <p class="anote" id="anote"></p>
     <div class="grid" id="grid" aria-live="polite"></div>
     <p style="margin-top:48px;display:flex;flex-wrap:wrap;gap:12px"><a class="btn" href="index.html#date">Vedi le prossime date</a><a class="btn ghost" href="https://www.youtube.com/@dario_ritual_sound">Tutti i video sul canale</a></p>
   </div>
@@ -185,10 +186,10 @@
   /* Servizio fotografico in sala (2017): non è un incontro, apre la galleria ma non compare tra le schede */
   const STUDIO={d:new Date(2017,0,1),soloAnno:true,tipo:'sala',titolo:'La sala dei Gong',luogo:'Sala dei Gong',
     testo:'Immagini di un servizio fotografico in sala, nel 2017: i Gong preparati, le candele accese, i tappetini in attesa. Il momento prima del viaggio, quando il suono non è ancora iniziato.',
-    foto:Array.from({length:9},(_,i)=>'sala-gong-2017-'+(i+1)+'.jpg').join(',')};
+    foto:'sala-gong-2017-1.jpg,sala-gong-2017-2.jpg,sala-gong-2017-3.jpg,sala-gong-2017-4.jpg,sala-gong-2017-6.jpg,sala-gong-2017-7.jpg,sala-gong-2017-8.jpg,sala-gong-2017-9.jpg'};
   function moments(){
     const box=document.getElementById('mstrip');box.textContent='';let n=0;
-    [STUDIO,...ALL].forEach(e=>{
+    [...ALL,STUDIO].forEach(e=>{
       const when=e.soloAnno?String(e.d.getFullYear()):(e.full?e.d.getDate()+' ':'')+MONL[e.d.getMonth()]+' '+e.d.getFullYear();
       const add=(src,isClip)=>{const b=document.createElement('button');b.type='button';
         const im=document.createElement('img');im.src=isClip?src.replace(/\.mp4$/,'.jpg'):src;im.alt='';im.loading='lazy';b.appendChild(im);
@@ -268,14 +269,14 @@
       media.appendChild(gal);
     }
     const acts=document.getElementById('dActs');acts.textContent='';
-    if(e.video&&/^https:\/\/(www\.)?(youtu\.be|youtube\.com)\//.test(e.video)){const a=document.createElement('a');a.className='btn';a.href=e.video;a.textContent='Guarda il video su YouTube';acts.appendChild(a);}
+    if(e.video&&/^https:\/\/(www\.)?(youtu\.be|youtube\.com)\//.test(e.video)){const a=document.createElement('a');a.className='btn';a.href=e.video;a.dataset.video=e.titolo||'Video';a.textContent='Guarda il video';acts.appendChild(a);}
     const back=document.createElement('button');back.type='button';back.className='btn ghost';back.textContent="Torna all'archivio";back.onclick=close;acts.appendChild(back);
     dlg.hidden=false;document.body.style.overflow='hidden';dlg.scrollTop=0;document.getElementById('dClose').focus();
   }
   function close(){dlg.querySelectorAll('video').forEach(v=>v.pause());dlg.hidden=true;document.body.style.overflow='';if(lastFocus)lastFocus.focus();}
   document.getElementById('dClose').addEventListener('click',close);
   dlg.addEventListener('click',e=>{if(e.target===dlg)close();});
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!dlg.hidden)close();});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!dlg.hidden&&!document.querySelector('dialog[open]'))close();});
 
   function show(list){
     ALL=prep(list);
@@ -293,6 +294,7 @@
 }
 </script>
 <script src="menu.js?v=358eedde"></script>
+<script src="video.js?v=2e7f416d"></script>
 <script src="wordmark.js?v=0875225f"></script>
 </body>
 </html>

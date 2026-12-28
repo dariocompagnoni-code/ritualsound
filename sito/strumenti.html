@@ -5,11 +5,26 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Gli strumenti – Ritual Sound</title>
 <link rel="icon" href="media/logo-160.png">
-<link rel="stylesheet" href="style.css?v=ca9cc3af">
+<link rel="stylesheet" href="style.css?v=0df1520d">
 <style>
-.stanza{margin:32px 0 0}
-.stanza svg{display:block;width:100%;aspect-ratio:4/3;border-radius:6px;background:#1b1713}
+.suona{display:grid;gap:clamp(20px,3vw,32px)}
+.suona .titolo{margin-bottom:.4em}
+.stanza{margin:0}
+.stanza>svg{display:block;width:100%;aspect-ratio:4/3;border-radius:6px;background:#1b1713}
 .stanza polygon{vector-effect:non-scaling-stroke;stroke-linejoin:round}
+/* invito alle cuffie: fascia sopra la foto, da computer dentro la parete vuota in alto a sinistra */
+.stanza{position:relative}
+.cuffie{display:flex;align-items:center;justify-content:center;gap:14px;padding:6px 20px;background:var(--night);color:#f1e7d6;border-radius:6px 6px 0 0}
+.segnocuffie{flex:none;width:48px;height:48px;fill:none;stroke:var(--bronze);stroke-width:2.6;stroke-linecap:round}
+.segnocuffie rect,.segnocuffie .cuore{fill:var(--bronze)}
+.segnocuffie .giro{stroke-width:1.6;animation:giro 3s ease-in-out infinite}
+.segnocuffie .giro+.giro{animation-delay:-.5s}
+@keyframes giro{50%{opacity:.3}}
+.cuffie b{display:block;font:400 27px/1.1 'Rozha One',Georgia,serif;color:var(--bronze)}
+@media(max-width:1199px){.stanza>svg{border-radius:0 0 6px 6px}}
+@media(max-width:700px){.cuffie{border-radius:0;justify-content:flex-start;padding:6px max(5vw,20px)}}
+@media(min-width:1200px){.cuffie{position:absolute;top:0;left:0;gap:12px;padding:4px 20px 4px 12px;border-radius:6px 0 14px 0;max-width:52%;pointer-events:none}.segnocuffie{width:46px;height:46px}.cuffie b{font-size:25px}}
+@media(prefers-reduced-motion:reduce){.segnocuffie .giro{animation:none}}
 .ins{cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent}
 .ins .tocco{fill:transparent;stroke:transparent;stroke-width:18px;pointer-events:all}
 .ins .scuro,.ins .oro{fill:none;pointer-events:none}
@@ -17,9 +32,27 @@
 .ins .oro{stroke:#f0bd62;stroke-width:.75px;transition:stroke .2s,stroke-width .2s}
 .ins:hover .oro,.ins:focus-visible .oro,.ins[aria-pressed=true] .oro{stroke:#fff1cf;stroke-width:1.25px}
 .ins:focus-visible .scuro,.ins[aria-pressed=true] .scuro{stroke-width:2.25px}
-.stanza figcaption{margin-top:14px;text-align:center;font:400 26px/1.2 'Rozha One',Georgia,serif;color:var(--clay)}
+/* mentre suona: lo strumento si accende e manda cerchi, come i Gong del menu */
+.ins[aria-pressed=true] .oro{fill:#ffdf9c;fill-opacity:.16;animation:luce 2.4s ease-in-out infinite}
+@keyframes luce{50%{fill-opacity:.04}}
+.onda{fill:none;stroke:#f0bd62;stroke-width:1.5px;vector-effect:non-scaling-stroke;pointer-events:none;opacity:0;transform-box:fill-box;transform-origin:center;animation:onda 3s ease-out infinite}
+.onda+.onda{animation-delay:1s}.onda+.onda+.onda{animation-delay:2s}
+@keyframes onda{0%{transform:scale(.55);opacity:0}15%{opacity:.75}100%{transform:scale(1.9);opacity:0}}
+.nomi{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 0;padding:0;list-style:none}
+.nomi button{min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font:400 17px/1 'Rozha One',Georgia,serif;cursor:pointer;transition:background .25s,border-color .25s}
+.nomi button:hover{border-color:var(--bronze2)}
+.nomi button[aria-pressed=true]{background:var(--bronze);border-color:var(--bronze2)}
+.nomi small{font:400 .88em/1 'Jost',sans-serif;opacity:.8;margin-left:2px}
+.azioni{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 0}
+.azioni .ghost[disabled]{opacity:.4;cursor:default}
+.avviso{margin:14px 0 0;color:var(--clay)}
+.avviso:empty{display:none}
+@media(min-width:1000px){.suona{max-width:1360px;grid-template-columns:minmax(300px,1fr) minmax(0,min(66%,calc((100svh - 60px)*4/3)));grid-template-rows:auto 1fr;gap:0 48px}.suona .stanza{grid-column:2;grid-row:1/3;align-self:start}.suona .titolo{font-size:clamp(34px,3.2vw,52px)}}
+@media(min-width:1000px) and (max-height:800px){.suona p{font-size:16px;line-height:1.5;margin-bottom:.6em}.nomi{gap:8px;margin-top:14px}.nomi button{min-height:38px;padding:0 14px;font-size:15px}.azioni{margin-top:18px}.azioni .btn{min-height:44px;padding:0 20px}}
+@media(max-width:600px){.nomi{gap:8px;margin-top:0}.nomi button{padding:0 15px;font-size:16px}}
+@media(prefers-reduced-motion:reduce){.onda,.ins[aria-pressed=true] .oro{animation:none}}
 /* sul telefono la foto si stringe sugli strumenti e va da bordo a bordo */
-@media(max-width:700px){.stanza{margin-inline:calc(-1*max(5vw,20px))}.stanza svg{aspect-ratio:1/1.02;border-radius:0}.ins .oro{stroke-width:.55px}.ins .scuro{stroke-width:1.1px}}
+@media(max-width:700px){.stanza{margin-inline:calc(-1*max(5vw,20px))}.stanza>svg{aspect-ratio:1/1.02;border-radius:0}.ins .oro{stroke-width:.55px}.ins .scuro{stroke-width:1.1px}}
 </style>
 </head>
 <body>
@@ -55,37 +88,42 @@
 </header>
 
 <main>
-<section class="band">
-  <div class="wrap">
-    <p class="kick">La stanza degli strumenti</p>
-    <h1 class="titolo" style="margin-bottom:.4em">Tocca, ascolta, componi</h1>
-    <p style="color:var(--soft);max-width:36em">Qui ogni strumento a colori suonerà al tocco, e i suoni si potranno sommare per creare il tuo piccolo bagno sonoro. Stiamo preparando le registrazioni.</p>
+<section class="band bagno" style="background:var(--paper2);padding-block:clamp(28px,4vw,56px)">
+  <div class="wrap suona">
+    <div>
+      <p class="kick">Gli strumenti</p>
+      <h1 class="titolo">Tocca, ascolta, componi</h1>
+      <p style="color:var(--soft)">Tocca gli strumenti a colori: ognuno suona per poco meno di un minuto, e i suoni si sommano. Lasciali risuonare insieme e crea il tuo piccolo bagno sonoro.</p>
+    </div>
     <figure class="stanza">
+      <figcaption class="cuffie">
+        <svg class="segnocuffie" viewBox="0 0 64 64" aria-hidden="true"><path d="M9 40v-6a23 23 0 0 1 46 0v6"/><rect x="5" y="37" width="10" height="19" rx="4.5"/><rect x="49" y="37" width="10" height="19" rx="4.5"/><circle class="giro" cx="32" cy="42" r="12"/><circle class="giro" cx="32" cy="42" r="7.5"/><circle class="cuore" cx="32" cy="42" r="3"/></svg>
+        <b>Ascolta con le cuffie</b>
+      </figcaption>
       <svg viewBox="0 0 2048 1536" preserveAspectRatio="xMidYMid slice" role="group" aria-label="I miei strumenti: in bianco e nero la sala, a colori quelli che si potranno suonare">
         <defs><mask id="asta" maskUnits="userSpaceOnUse" x="0" y="0" width="2048" height="1536"><rect width="2048" height="1536" fill="#fff"/><polygon points="1566,1130 1584,1130 1569,1340 1551,1340" fill="#000"/></mask></defs>
-        <image href="media/strumenti-suona.jpg" width="2048" height="1536"/>
-        <g class="ins" data-id="grande" tabindex="0" role="button" aria-pressed="false" aria-label="Grande Gong"><polygon class="tocco" points="1611,416 1610,438 1608,461 1604,483 1598,504 1591,525 1582,545 1572,565 1560,583 1548,600 1534,616 1519,630 1503,643 1486,654 1469,664 1451,671 1432,677 1413,681 1394,683 1376,683 1357,681 1338,677 1320,671 1303,663 1286,654 1270,643 1255,630 1241,615 1229,599 1217,582 1207,564 1198,544 1191,524 1185,503 1181,482 1179,459 1178,437 1179,415 1181,392 1185,370 1191,349 1198,328 1207,308 1217,288 1229,270 1241,253 1255,237 1270,223 1286,210 1303,199 1320,189 1338,182 1357,176 1376,172 1394,170 1413,170 1432,172 1451,176 1469,182 1486,190 1503,199 1519,210 1534,223 1548,238 1560,254 1572,271 1582,289 1591,309 1598,329 1604,350 1608,371 1610,394"/><polygon class="scuro" points="1611,416 1610,438 1608,461 1604,483 1598,504 1591,525 1582,545 1572,565 1560,583 1548,600 1534,616 1519,630 1503,643 1486,654 1469,664 1451,671 1432,677 1413,681 1394,683 1376,683 1357,681 1338,677 1320,671 1303,663 1286,654 1270,643 1255,630 1241,615 1229,599 1217,582 1207,564 1198,544 1191,524 1185,503 1181,482 1179,459 1178,437 1179,415 1181,392 1185,370 1191,349 1198,328 1207,308 1217,288 1229,270 1241,253 1255,237 1270,223 1286,210 1303,199 1320,189 1338,182 1357,176 1376,172 1394,170 1413,170 1432,172 1451,176 1469,182 1486,190 1503,199 1519,210 1534,223 1548,238 1560,254 1572,271 1582,289 1591,309 1598,329 1604,350 1608,371 1610,394"/><polygon class="oro" points="1611,416 1610,438 1608,461 1604,483 1598,504 1591,525 1582,545 1572,565 1560,583 1548,600 1534,616 1519,630 1503,643 1486,654 1469,664 1451,671 1432,677 1413,681 1394,683 1376,683 1357,681 1338,677 1320,671 1303,663 1286,654 1270,643 1255,630 1241,615 1229,599 1217,582 1207,564 1198,544 1191,524 1185,503 1181,482 1179,459 1178,437 1179,415 1181,392 1185,370 1191,349 1198,328 1207,308 1217,288 1229,270 1241,253 1255,237 1270,223 1286,210 1303,199 1320,189 1338,182 1357,176 1376,172 1394,170 1413,170 1432,172 1451,176 1469,182 1486,190 1503,199 1519,210 1534,223 1548,238 1560,254 1572,271 1582,289 1591,309 1598,329 1604,350 1608,371 1610,394"/></g>
-        <g class="ins" data-id="martellato" tabindex="0" role="button" aria-pressed="false" aria-label="Gong martellato"><polygon class="tocco" points="906,462 905,476 904,489 901,503 897,516 891,528 885,540 878,551 869,562 860,571 850,580 839,588 827,595 815,601 803,605 789,609 776,611 762,612 749,612 735,611 721,609 708,605 695,600 682,595 670,588 659,580 648,571 638,561 628,551 620,540 613,528 606,515 601,502 597,489 594,476 592,462 592,448 592,435 594,421 597,408 601,395 606,383 613,371 620,359 628,349 638,339 648,330 659,323 670,316 682,310 695,305 708,302 721,299 735,298 749,298 762,299 776,302 789,305 803,310 815,316 827,323 839,331 850,339 860,349 869,360 878,371 885,383 891,395 897,408 901,421 904,435 905,449"/><polygon class="scuro" points="906,462 905,476 904,489 901,503 897,516 891,528 885,540 878,551 869,562 860,571 850,580 839,588 827,595 815,601 803,605 789,609 776,611 762,612 749,612 735,611 721,609 708,605 695,600 682,595 670,588 659,580 648,571 638,561 628,551 620,540 613,528 606,515 601,502 597,489 594,476 592,462 592,448 592,435 594,421 597,408 601,395 606,383 613,371 620,359 628,349 638,339 648,330 659,323 670,316 682,310 695,305 708,302 721,299 735,298 749,298 762,299 776,302 789,305 803,310 815,316 827,323 839,331 850,339 860,349 869,360 878,371 885,383 891,395 897,408 901,421 904,435 905,449"/><polygon class="oro" points="906,462 905,476 904,489 901,503 897,516 891,528 885,540 878,551 869,562 860,571 850,580 839,588 827,595 815,601 803,605 789,609 776,611 762,612 749,612 735,611 721,609 708,605 695,600 682,595 670,588 659,580 648,571 638,561 628,551 620,540 613,528 606,515 601,502 597,489 594,476 592,462 592,448 592,435 594,421 597,408 601,395 606,383 613,371 620,359 628,349 638,339 648,330 659,323 670,316 682,310 695,305 708,302 721,299 735,298 749,298 762,299 776,302 789,305 803,310 815,316 827,323 839,331 850,339 860,349 869,360 878,371 885,383 891,395 897,408 901,421 904,435 905,449"/></g>
-        <g class="ins" data-id="cerchi" tabindex="0" role="button" aria-pressed="false" aria-label="Gong a cerchi"><polygon class="tocco" points="898,824 898,835 897,846 894,856 891,866 887,876 882,885 876,894 869,903 861,910 853,918 844,924 835,930 825,935 815,939 805,942 794,944 783,946 772,946 761,946 750,944 739,942 728,939 718,935 708,930 699,924 690,918 682,910 675,903 668,894 662,885 657,876 653,866 649,856 647,846 645,835 645,824 645,814 647,803 649,793 653,783 657,773 662,764 668,755 675,746 682,739 690,731 699,725 708,719 718,714 728,710 739,707 750,705 761,703 772,703 783,703 794,705 805,707 815,710 825,714 835,719 844,725 853,731 861,739 869,746 876,755 882,764 887,773 891,783 894,793 897,803 898,814"/><polygon class="scuro" points="898,824 898,835 897,846 894,856 891,866 887,876 882,885 876,894 869,903 861,910 853,918 844,924 835,930 825,935 815,939 805,942 794,944 783,946 772,946 761,946 750,944 739,942 728,939 718,935 708,930 699,924 690,918 682,910 675,903 668,894 662,885 657,876 653,866 649,856 647,846 645,835 645,824 645,814 647,803 649,793 653,783 657,773 662,764 668,755 675,746 682,739 690,731 699,725 708,719 718,714 728,710 739,707 750,705 761,703 772,703 783,703 794,705 805,707 815,710 825,714 835,719 844,725 853,731 861,739 869,746 876,755 882,764 887,773 891,783 894,793 897,803 898,814"/><polygon class="oro" points="898,824 898,835 897,846 894,856 891,866 887,876 882,885 876,894 869,903 861,910 853,918 844,924 835,930 825,935 815,939 805,942 794,944 783,946 772,946 761,946 750,944 739,942 728,939 718,935 708,930 699,924 690,918 682,910 675,903 668,894 662,885 657,876 653,866 649,856 647,846 645,835 645,824 645,814 647,803 649,793 653,783 657,773 662,764 668,755 675,746 682,739 690,731 699,725 708,719 718,714 728,710 739,707 750,705 761,703 772,703 783,703 794,705 805,707 815,710 825,714 835,719 844,725 853,731 861,739 869,746 876,755 882,764 887,773 891,783 894,793 897,803 898,814"/></g>
-        <g class="ins" data-id="piccolo" tabindex="0" role="button" aria-pressed="false" aria-label="Gong piccolo"><polygon class="tocco" points="1475,937 1475,949 1473,960 1471,972 1468,983 1464,993 1459,1003 1453,1012 1447,1020 1439,1028 1432,1035 1423,1040 1414,1045 1405,1049 1395,1052 1385,1053 1375,1054 1364,1054 1354,1052 1343,1050 1333,1046 1322,1041 1312,1036 1303,1029 1293,1022 1284,1014 1276,1005 1268,995 1261,985 1254,974 1249,963 1244,951 1240,939 1237,927 1234,915 1233,902 1232,890 1233,878 1234,867 1237,855 1240,844 1244,834 1249,824 1254,815 1261,807 1268,799 1276,792 1284,787 1293,782 1303,778 1312,775 1322,774 1333,773 1343,773 1354,775 1364,777 1375,781 1385,786 1395,791 1405,798 1414,805 1423,813 1432,822 1439,832 1447,842 1453,853 1459,864 1464,876 1468,888 1471,900 1473,912 1475,925"/><polygon class="scuro" points="1475,937 1475,949 1473,960 1471,972 1468,983 1464,993 1459,1003 1453,1012 1447,1020 1439,1028 1432,1035 1423,1040 1414,1045 1405,1049 1395,1052 1385,1053 1375,1054 1364,1054 1354,1052 1343,1050 1333,1046 1322,1041 1312,1036 1303,1029 1293,1022 1284,1014 1276,1005 1268,995 1261,985 1254,974 1249,963 1244,951 1240,939 1237,927 1234,915 1233,902 1232,890 1233,878 1234,867 1237,855 1240,844 1244,834 1249,824 1254,815 1261,807 1268,799 1276,792 1284,787 1293,782 1303,778 1312,775 1322,774 1333,773 1343,773 1354,775 1364,777 1375,781 1385,786 1395,791 1405,798 1414,805 1423,813 1432,822 1439,832 1447,842 1453,853 1459,864 1464,876 1468,888 1471,900 1473,912 1475,925"/><polygon class="oro" points="1475,937 1475,949 1473,960 1471,972 1468,983 1464,993 1459,1003 1453,1012 1447,1020 1439,1028 1432,1035 1423,1040 1414,1045 1405,1049 1395,1052 1385,1053 1375,1054 1364,1054 1354,1052 1343,1050 1333,1046 1322,1041 1312,1036 1303,1029 1293,1022 1284,1014 1276,1005 1268,995 1261,985 1254,974 1249,963 1244,951 1240,939 1237,927 1234,915 1233,902 1232,890 1233,878 1234,867 1237,855 1240,844 1244,834 1249,824 1254,815 1261,807 1268,799 1276,792 1284,787 1293,782 1303,778 1312,775 1322,774 1333,773 1343,773 1354,775 1364,777 1375,781 1385,786 1395,791 1405,798 1414,805 1423,813 1432,822 1439,832 1447,842 1453,853 1459,864 1464,876 1468,888 1471,900 1473,912 1475,925"/></g>
+        <image href="media/strumenti-suona-7.jpg" width="2048" height="1536"/>
+        <g class="ins" data-id="grande" tabindex="0" role="button" aria-pressed="false" aria-label="Gong Tamtam, 40 pollici"><polygon class="tocco" points="1611,416 1610,438 1608,461 1604,483 1598,504 1591,525 1582,545 1572,565 1560,583 1548,600 1534,616 1519,630 1503,643 1486,654 1469,664 1451,671 1432,677 1413,681 1394,683 1376,683 1357,681 1338,677 1320,671 1303,663 1286,654 1270,643 1255,630 1241,615 1229,599 1217,582 1207,564 1198,544 1191,524 1185,503 1181,482 1179,459 1178,437 1179,415 1181,392 1185,370 1191,349 1198,328 1207,308 1217,288 1229,270 1241,253 1255,237 1270,223 1286,210 1303,199 1320,189 1338,182 1357,176 1376,172 1394,170 1413,170 1432,172 1451,176 1469,182 1486,190 1503,199 1519,210 1534,223 1548,238 1560,254 1572,271 1582,289 1591,309 1598,329 1604,350 1608,371 1610,394"/><polygon class="scuro" points="1611,416 1610,438 1608,461 1604,483 1598,504 1591,525 1582,545 1572,565 1560,583 1548,600 1534,616 1519,630 1503,643 1486,654 1469,664 1451,671 1432,677 1413,681 1394,683 1376,683 1357,681 1338,677 1320,671 1303,663 1286,654 1270,643 1255,630 1241,615 1229,599 1217,582 1207,564 1198,544 1191,524 1185,503 1181,482 1179,459 1178,437 1179,415 1181,392 1185,370 1191,349 1198,328 1207,308 1217,288 1229,270 1241,253 1255,237 1270,223 1286,210 1303,199 1320,189 1338,182 1357,176 1376,172 1394,170 1413,170 1432,172 1451,176 1469,182 1486,190 1503,199 1519,210 1534,223 1548,238 1560,254 1572,271 1582,289 1591,309 1598,329 1604,350 1608,371 1610,394"/><polygon class="oro" points="1611,416 1610,438 1608,461 1604,483 1598,504 1591,525 1582,545 1572,565 1560,583 1548,600 1534,616 1519,630 1503,643 1486,654 1469,664 1451,671 1432,677 1413,681 1394,683 1376,683 1357,681 1338,677 1320,671 1303,663 1286,654 1270,643 1255,630 1241,615 1229,599 1217,582 1207,564 1198,544 1191,524 1185,503 1181,482 1179,459 1178,437 1179,415 1181,392 1185,370 1191,349 1198,328 1207,308 1217,288 1229,270 1241,253 1255,237 1270,223 1286,210 1303,199 1320,189 1338,182 1357,176 1376,172 1394,170 1413,170 1432,172 1451,176 1469,182 1486,190 1503,199 1519,210 1534,223 1548,238 1560,254 1572,271 1582,289 1591,309 1598,329 1604,350 1608,371 1610,394"/></g>
+        <g class="ins" data-id="martellato" tabindex="0" role="button" aria-pressed="false" aria-label="Gong Paiste Bronze n.0, 28 pollici"><polygon class="tocco" points="906,462 905,476 904,489 901,503 897,516 891,528 885,540 878,551 869,562 860,571 850,580 839,588 827,595 815,601 803,605 789,609 776,611 762,612 749,612 735,611 721,609 708,605 695,600 682,595 670,588 659,580 648,571 638,561 628,551 620,540 613,528 606,515 601,502 597,489 594,476 592,462 592,448 592,435 594,421 597,408 601,395 606,383 613,371 620,359 628,349 638,339 648,330 659,323 670,316 682,310 695,305 708,302 721,299 735,298 749,298 762,299 776,302 789,305 803,310 815,316 827,323 839,331 850,339 860,349 869,360 878,371 885,383 891,395 897,408 901,421 904,435 905,449"/><polygon class="scuro" points="906,462 905,476 904,489 901,503 897,516 891,528 885,540 878,551 869,562 860,571 850,580 839,588 827,595 815,601 803,605 789,609 776,611 762,612 749,612 735,611 721,609 708,605 695,600 682,595 670,588 659,580 648,571 638,561 628,551 620,540 613,528 606,515 601,502 597,489 594,476 592,462 592,448 592,435 594,421 597,408 601,395 606,383 613,371 620,359 628,349 638,339 648,330 659,323 670,316 682,310 695,305 708,302 721,299 735,298 749,298 762,299 776,302 789,305 803,310 815,316 827,323 839,331 850,339 860,349 869,360 878,371 885,383 891,395 897,408 901,421 904,435 905,449"/><polygon class="oro" points="906,462 905,476 904,489 901,503 897,516 891,528 885,540 878,551 869,562 860,571 850,580 839,588 827,595 815,601 803,605 789,609 776,611 762,612 749,612 735,611 721,609 708,605 695,600 682,595 670,588 659,580 648,571 638,561 628,551 620,540 613,528 606,515 601,502 597,489 594,476 592,462 592,448 592,435 594,421 597,408 601,395 606,383 613,371 620,359 628,349 638,339 648,330 659,323 670,316 682,310 695,305 708,302 721,299 735,298 749,298 762,299 776,302 789,305 803,310 815,316 827,323 839,331 850,339 860,349 869,360 878,371 885,383 891,395 897,408 901,421 904,435 905,449"/></g>
+        <g class="ins" data-id="piccolo" tabindex="0" role="button" aria-pressed="false" aria-label="Gong Paiste Nettuno, 24 pollici"><polygon class="tocco" points="1475,937 1475,949 1473,960 1471,972 1468,983 1464,993 1459,1003 1453,1012 1447,1020 1439,1028 1432,1035 1423,1040 1414,1045 1405,1049 1395,1052 1385,1053 1375,1054 1364,1054 1354,1052 1343,1050 1333,1046 1322,1041 1312,1036 1303,1029 1293,1022 1284,1014 1276,1005 1268,995 1261,985 1254,974 1249,963 1244,951 1240,939 1237,927 1234,915 1233,902 1232,890 1233,878 1234,867 1237,855 1240,844 1244,834 1249,824 1254,815 1261,807 1268,799 1276,792 1284,787 1293,782 1303,778 1312,775 1322,774 1333,773 1343,773 1354,775 1364,777 1375,781 1385,786 1395,791 1405,798 1414,805 1423,813 1432,822 1439,832 1447,842 1453,853 1459,864 1464,876 1468,888 1471,900 1473,912 1475,925"/><polygon class="scuro" points="1475,937 1475,949 1473,960 1471,972 1468,983 1464,993 1459,1003 1453,1012 1447,1020 1439,1028 1432,1035 1423,1040 1414,1045 1405,1049 1395,1052 1385,1053 1375,1054 1364,1054 1354,1052 1343,1050 1333,1046 1322,1041 1312,1036 1303,1029 1293,1022 1284,1014 1276,1005 1268,995 1261,985 1254,974 1249,963 1244,951 1240,939 1237,927 1234,915 1233,902 1232,890 1233,878 1234,867 1237,855 1240,844 1244,834 1249,824 1254,815 1261,807 1268,799 1276,792 1284,787 1293,782 1303,778 1312,775 1322,774 1333,773 1343,773 1354,775 1364,777 1375,781 1385,786 1395,791 1405,798 1414,805 1423,813 1432,822 1439,832 1447,842 1453,853 1459,864 1464,876 1468,888 1471,900 1473,912 1475,925"/><polygon class="oro" points="1475,937 1475,949 1473,960 1471,972 1468,983 1464,993 1459,1003 1453,1012 1447,1020 1439,1028 1432,1035 1423,1040 1414,1045 1405,1049 1395,1052 1385,1053 1375,1054 1364,1054 1354,1052 1343,1050 1333,1046 1322,1041 1312,1036 1303,1029 1293,1022 1284,1014 1276,1005 1268,995 1261,985 1254,974 1249,963 1244,951 1240,939 1237,927 1234,915 1233,902 1232,890 1233,878 1234,867 1237,855 1240,844 1244,834 1249,824 1254,815 1261,807 1268,799 1276,792 1284,787 1293,782 1303,778 1312,775 1322,774 1333,773 1343,773 1354,775 1364,777 1375,781 1385,786 1395,791 1405,798 1414,805 1423,813 1432,822 1439,832 1447,842 1453,853 1459,864 1464,876 1468,888 1471,900 1473,912 1475,925"/></g>
         <g class="ins" data-id="fujara" tabindex="0" role="button" aria-pressed="false" aria-label="Fujara"><polygon class="tocco" points="1361,1171 1374,1171 1376,1180 1366,1188 1363,1212 1350,1260 1338,1295 1326,1325 1338,1340 1335,1360 1322,1398 1310,1428 1302,1438 1289,1500 1284,1504 1274,1500 1254,1490 1254,1482 1275,1435 1286,1400 1300,1352 1315,1312 1330,1272 1340,1240 1352,1202 1358,1182"/><polygon class="scuro" points="1361,1171 1374,1171 1376,1180 1366,1188 1363,1212 1350,1260 1338,1295 1326,1325 1338,1340 1335,1360 1322,1398 1310,1428 1302,1438 1289,1500 1284,1504 1274,1500 1254,1490 1254,1482 1275,1435 1286,1400 1300,1352 1315,1312 1330,1272 1340,1240 1352,1202 1358,1182"/><polygon class="oro" points="1361,1171 1374,1171 1376,1180 1366,1188 1363,1212 1350,1260 1338,1295 1326,1325 1338,1340 1335,1360 1322,1398 1310,1428 1302,1438 1289,1500 1284,1504 1274,1500 1254,1490 1254,1482 1275,1435 1286,1400 1300,1352 1315,1312 1330,1272 1340,1240 1352,1202 1358,1182"/></g>
         <g class="ins" data-id="tamburo" tabindex="0" role="button" aria-pressed="false" aria-label="Tamburo sciamanico" mask="url(#asta)"><polygon class="tocco" points="1363,1212 1363,1207 1364,1202 1365,1198 1366,1193 1368,1188 1370,1184 1374,1180 1377,1176 1382,1172 1389,1169 1397,1165 1405,1161 1414,1159 1425,1157 1435,1156 1445,1154 1455,1154 1465,1153 1476,1153 1488,1154 1500,1155 1514,1156 1528,1158 1540,1160 1549,1163 1557,1165 1565,1168 1573,1171 1582,1174 1590,1178 1599,1181 1607,1186 1615,1190 1622,1195 1629,1200 1635,1205 1641,1211 1646,1217 1650,1222 1653,1228 1655,1234 1656,1240 1657,1247 1657,1254 1656,1260 1653,1265 1650,1270 1645,1275 1639,1279 1632,1284 1625,1288 1617,1291 1609,1294 1600,1296 1591,1298 1581,1299 1572,1300 1566,1301 1560,1302 1552,1303 1541,1303 1528,1303 1515,1302 1503,1302 1492,1300 1480,1299 1468,1296 1456,1293 1445,1290 1434,1287 1424,1283 1415,1279 1406,1274 1398,1269 1390,1264 1383,1258 1377,1251 1372,1245 1369,1239 1366,1233 1364,1228 1363,1222 1363,1217"/><polygon class="scuro" points="1363,1212 1363,1207 1364,1202 1365,1198 1366,1193 1368,1188 1370,1184 1374,1180 1377,1176 1382,1172 1389,1169 1397,1165 1405,1161 1414,1159 1425,1157 1435,1156 1445,1154 1455,1154 1465,1153 1476,1153 1488,1154 1500,1155 1514,1156 1528,1158 1540,1160 1549,1163 1557,1165 1565,1168 1573,1171 1582,1174 1590,1178 1599,1181 1607,1186 1615,1190 1622,1195 1629,1200 1635,1205 1641,1211 1646,1217 1650,1222 1653,1228 1655,1234 1656,1240 1657,1247 1657,1254 1656,1260 1653,1265 1650,1270 1645,1275 1639,1279 1632,1284 1625,1288 1617,1291 1609,1294 1600,1296 1591,1298 1581,1299 1572,1300 1566,1301 1560,1302 1552,1303 1541,1303 1528,1303 1515,1302 1503,1302 1492,1300 1480,1299 1468,1296 1456,1293 1445,1290 1434,1287 1424,1283 1415,1279 1406,1274 1398,1269 1390,1264 1383,1258 1377,1251 1372,1245 1369,1239 1366,1233 1364,1228 1363,1222 1363,1217"/><polygon class="oro" points="1363,1212 1363,1207 1364,1202 1365,1198 1366,1193 1368,1188 1370,1184 1374,1180 1377,1176 1382,1172 1389,1169 1397,1165 1405,1161 1414,1159 1425,1157 1435,1156 1445,1154 1455,1154 1465,1153 1476,1153 1488,1154 1500,1155 1514,1156 1528,1158 1540,1160 1549,1163 1557,1165 1565,1168 1573,1171 1582,1174 1590,1178 1599,1181 1607,1186 1615,1190 1622,1195 1629,1200 1635,1205 1641,1211 1646,1217 1650,1222 1653,1228 1655,1234 1656,1240 1657,1247 1657,1254 1656,1260 1653,1265 1650,1270 1645,1275 1639,1279 1632,1284 1625,1288 1617,1291 1609,1294 1600,1296 1591,1298 1581,1299 1572,1300 1566,1301 1560,1302 1552,1303 1541,1303 1528,1303 1515,1302 1503,1302 1492,1300 1480,1299 1468,1296 1456,1293 1445,1290 1434,1287 1424,1283 1415,1279 1406,1274 1398,1269 1390,1264 1383,1258 1377,1251 1372,1245 1369,1239 1366,1233 1364,1228 1363,1222 1363,1217"/></g>
         <g class="ins" data-id="shruti" tabindex="0" role="button" aria-pressed="false" aria-label="Shruti box"><polygon class="tocco" points="339,1154 374,1144 400,1163 466,1214 470,1242 480,1378 448,1392 430,1380 354,1304 352,1286 337,1248 329,1216 302,1185 309,1181 344,1200"/><polygon class="scuro" points="339,1154 374,1144 400,1163 466,1214 470,1242 480,1378 448,1392 430,1380 354,1304 352,1286 337,1248 329,1216 302,1185 309,1181 344,1200"/><polygon class="oro" points="339,1154 374,1144 400,1163 466,1214 470,1242 480,1378 448,1392 430,1380 354,1304 352,1286 337,1248 329,1216 302,1185 309,1181 344,1200"/></g>
         <g class="ins" data-id="kalimba" tabindex="0" role="button" aria-pressed="false" aria-label="Kalimba"><polygon class="tocco" points="772,1420 773,1417 773,1413 774,1410 776,1406 779,1403 782,1399 788,1394 794,1388 800,1384 805,1381 811,1379 816,1377 822,1376 829,1375 835,1375 840,1374 845,1375 850,1375 855,1377 859,1379 862,1381 866,1385 868,1388 870,1392 871,1397 871,1401 872,1406 872,1412 872,1417 872,1422 871,1427 870,1431 868,1435 865,1439 862,1443 858,1446 853,1450 847,1454 841,1458 835,1460 829,1463 822,1464 817,1465 811,1466 806,1466 801,1465 796,1464 791,1463 787,1461 783,1458 780,1456 777,1453 775,1450 774,1446 773,1442 772,1437 772,1432 772,1428 772,1424"/><polygon class="scuro" points="772,1420 773,1417 773,1413 774,1410 776,1406 779,1403 782,1399 788,1394 794,1388 800,1384 805,1381 811,1379 816,1377 822,1376 829,1375 835,1375 840,1374 845,1375 850,1375 855,1377 859,1379 862,1381 866,1385 868,1388 870,1392 871,1397 871,1401 872,1406 872,1412 872,1417 872,1422 871,1427 870,1431 868,1435 865,1439 862,1443 858,1446 853,1450 847,1454 841,1458 835,1460 829,1463 822,1464 817,1465 811,1466 806,1466 801,1465 796,1464 791,1463 787,1461 783,1458 780,1456 777,1453 775,1450 774,1446 773,1442 772,1437 772,1432 772,1428 772,1424"/><polygon class="oro" points="772,1420 773,1417 773,1413 774,1410 776,1406 779,1403 782,1399 788,1394 794,1388 800,1384 805,1381 811,1379 816,1377 822,1376 829,1375 835,1375 840,1374 845,1375 850,1375 855,1377 859,1379 862,1381 866,1385 868,1388 870,1392 871,1397 871,1401 872,1406 872,1412 872,1417 872,1422 871,1427 870,1431 868,1435 865,1439 862,1443 858,1446 853,1450 847,1454 841,1458 835,1460 829,1463 822,1464 817,1465 811,1466 806,1466 801,1465 796,1464 791,1463 787,1461 783,1458 780,1456 777,1453 775,1450 774,1446 773,1442 772,1437 772,1432 772,1428 772,1424"/></g>
       </svg>
-      <figcaption id="nomeStr" aria-live="polite">Tocca uno strumento a colori</figcaption>
     </figure>
-    <div class="inst">
-      <div><b>Grande Gong</b><span>Sample di 10 s</span></div>
-      <div><b>Gong martellato</b><span>Sample di 10 s</span></div>
-      <div><b>Gong a cerchi</b><span>Sample di 10 s</span></div>
-      <div><b>Gong piccolo</b><span>Sample di 10 s</span></div>
-      <div><b>Tamburo sciamanico</b><span>Sample di 10 s</span></div>
-      <div><b>Shruti box</b><span>Sample di 10 s</span></div>
-      <div><b>Fujara</b><span>Sample di 10 s</span></div>
-      <div><b>Kalimba</b><span>Sample di 10 s</span></div>
+    <div>
+      <ul class="nomi" aria-label="Strumenti">
+        <li><button type="button" data-suona="grande" aria-pressed="false">Gong Tamtam <small>(40")</small></button></li>
+        <li><button type="button" data-suona="martellato" aria-pressed="false">Gong Paiste Bronze n.0 <small>(28")</small></button></li>
+        <li><button type="button" data-suona="piccolo" aria-pressed="false">Gong Paiste Nettuno <small>(24")</small></button></li>
+        <li><button type="button" data-suona="tamburo" aria-pressed="false">Tamburo sciamanico</button></li>
+        <li><button type="button" data-suona="fujara" aria-pressed="false">Shruti box + Fujara</button></li>
+        <li><button type="button" data-suona="kalimba" aria-pressed="false">Kalimba</button></li>
+      </ul>
+      <p class="avviso" id="avviso" role="status"></p>
+      <div class="azioni"><button class="btn ghost" type="button" id="silenzio" disabled>Torna al silenzio</button><a class="btn" href="index.html#date">Vedi le prossime date</a></div>
     </div>
-    <p style="margin-top:40px"><a class="btn" href="index.html#date">Vedi le prossime date</a></p>
   </div>
 </section>
 </main>
@@ -109,9 +147,62 @@
 <script src="menu.js?v=358eedde"></script>
 <script>
 {
-  const cap=document.getElementById('nomeStr'),ins=[...document.querySelectorAll('.ins')],svg=document.querySelector('.stanza svg');
-  const scegli=g=>{const on=g.getAttribute('aria-pressed')!=='true';ins.forEach(x=>x.setAttribute('aria-pressed','false'));g.setAttribute('aria-pressed',String(on));cap.textContent=on?g.getAttribute('aria-label'):'Tocca uno strumento a colori';};
-  ins.forEach(g=>{g.addEventListener('click',()=>scegli(g));g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();scegli(g);}});});
+  /* ogni strumento suona una volta al tocco; più strumenti si sommano; un secondo tocco lo spegne in dissolvenza */
+  const FILE={
+    grande:'media/suoni/grande.mp3?v=44bf14',
+    martellato:'media/suoni/martellato.mp3?v=770e05',
+    piccolo:'media/suoni/piccolo.mp3?v=9f7d98',
+    tamburo:'media/suoni/tamburo.mp3?v=88630b',
+    fujara:'media/suoni/fujara.mp3?v=eee4b4',
+    kalimba:'media/suoni/kalimba.mp3?v=22cd93'
+  };
+  const svg=document.querySelector('.stanza>svg'),ferma=document.getElementById('silenzio'),avviso=document.getElementById('avviso');
+  const attivi={},dati={},NS='http://www.w3.org/2000/svg';
+  let ctx,uscita;
+  const accendi=()=>{
+    if(!ctx){
+      if(navigator.audioSession)navigator.audioSession.type='playback'; /* iPhone: si sente anche con il tasto silenzioso */
+      ctx=new (window.AudioContext||window.webkitAudioContext)();
+      const c=ctx.createDynamicsCompressor();c.threshold.value=-12;c.knee.value=18;c.ratio.value=5;c.attack.value=.01;c.release.value=.3;
+      uscita=ctx.createGain();uscita.gain.value=.9;uscita.connect(c);c.connect(ctx.destination);
+    }
+    if(ctx.state!=='running')ctx.resume();
+  };
+  const scarica=k=>dati[k]=dati[k]||fetch(FILE[k]).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer();}).catch(e=>{delete dati[k];throw e;});
+  const decodifica=b=>new Promise((si,no)=>{const p=ctx.decodeAudioData(b.slice(0),si,no);if(p&&p.catch)p.catch(no);});
+  /* shruti e fujara sono registrate insieme: toccarne una le accende tutte e due */
+  const INSIEME={shruti:'fujara'},capo=k=>INSIEME[k]||k;
+  const segna=(k,on)=>Object.keys(INSIEME).filter(x=>INSIEME[x]===k).concat(k).forEach(x=>segnaUno(x,on));
+  const segnaUno=(k,on)=>{
+    const g=svg.querySelector(`.ins[data-id="${k}"]`),b=document.querySelector(`[data-suona="${k}"]`);
+    g.setAttribute('aria-pressed',String(on));if(b)b.setAttribute('aria-pressed',String(on));
+    g.querySelectorAll('.onda').forEach(x=>x.remove());
+    if(on){
+      const q=g.querySelector('.oro').getBBox(),r=Math.max(60,Math.min(q.width,q.height)/2);
+      for(let i=0;i<3;i++){const c=document.createElementNS(NS,'circle');c.setAttribute('class','onda');c.setAttribute('cx',q.x+q.width/2);c.setAttribute('cy',q.y+q.height/2);c.setAttribute('r',r);g.appendChild(c);}
+    }
+    ferma.disabled=!Object.keys(attivi).length;
+  };
+  const spegni=(k,s=.8)=>{
+    const v=attivi[k];if(!v)return;delete attivi[k];
+    if(v.g){const t=ctx.currentTime;v.g.gain.setValueAtTime(1,t);v.g.gain.linearRampToValueAtTime(0,t+s);v.s.stop(t+s+.05);}
+    segna(k,false);
+  };
+  const suona=async k=>{
+    k=capo(k);accendi();if(attivi[k])return spegni(k);
+    const v=attivi[k]={};avviso.textContent='';segna(k,true);
+    try{
+      const b=await decodifica(await scarica(k));if(attivi[k]!==v)return;
+      v.s=ctx.createBufferSource();v.g=ctx.createGain();v.s.buffer=b;v.s.connect(v.g);v.g.connect(uscita);
+      v.s.onended=()=>{if(attivi[k]===v){delete attivi[k];segna(k,false);}};
+      v.s.start();
+    }catch(e){if(attivi[k]===v){delete attivi[k];segna(k,false);}avviso.textContent='Il suono non si è caricato. Controlla la connessione e tocca di nuovo.';}
+  };
+  svg.querySelectorAll('.ins').forEach(g=>{g.addEventListener('click',()=>suona(g.dataset.id));g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();suona(g.dataset.id);}});});
+  document.querySelectorAll('[data-suona]').forEach(b=>b.addEventListener('click',()=>suona(b.dataset.suona)));
+  ferma.addEventListener('click',()=>Object.keys(attivi).forEach(k=>spegni(k,2.5)));
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)Object.keys(attivi).forEach(k=>spegni(k,.4));});
+  addEventListener('load',()=>setTimeout(async()=>{if(navigator.connection&&navigator.connection.saveData)return;for(const k in FILE)await scarica(k).catch(()=>{});},600)); /* uno alla volta, così al primo tocco il suono è pronto */
   const mq=matchMedia('(max-width:700px)'),vista=()=>svg.setAttribute('viewBox',mq.matches?'285 85 1400 1428':'0 0 2048 1536');
   mq.addEventListener('change',vista);vista();
 }

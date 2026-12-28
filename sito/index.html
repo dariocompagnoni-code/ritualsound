@@ -7,7 +7,7 @@
 <style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
 <title>Ritual Sound – Bagni sonori</title>
 <link rel="icon" href="media/logo-160.png">
-<link rel="stylesheet" href="style.css?v=ca9cc3af">
+<link rel="stylesheet" href="style.css?v=0df1520d">
 <style>
 /* VOICE occasion, hushed: a sound healer's own site
    IDEA the gong itself: bronze light on dark wood, rings spreading from a strike
@@ -66,7 +66,16 @@
       <p class="nexth">Prossime date</p>
       <div class="events" id="events"></div>
       <button class="more" id="more" type="button" hidden>Tutte le date</button>
-      <p class="hnote">Prenotazione necessaria, posti limitati. Cerchi un viaggio solo per te? <a href="sessioni.html" style="color:var(--bronze)">Sessioni individuali</a></p>
+      <p class="hnote">Prenotazione necessaria, posti limitati.</p>
+      <div class="avvisi" id="liste">
+        <button class="btn avvisibtn" id="avvisiBtn" type="button" aria-expanded="false" aria-controls="avvisi">Ricevi via WhatsApp le prossime date<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="avvisibox" id="avvisi" hidden>
+          <p>Quando c'è un nuovo bagno sonoro nella tua zona ti avviso con un messaggio su WhatsApp. Ho due liste, divise per zona: scegli quella più vicina a te e invia il messaggio che trovi già scritto.</p>
+          <div class="listebtns"><a class="btn" href="https://wa.me/393290065098?text=Ciao%20Dario%2C%20vorrei%20iscrivermi%20alla%20lista%20WhatsApp%20di%20Piacenza%20per%20ricevere%20le%20date%20dei%20prossimi%20bagni%20sonori.%20Mi%20chiamo%20">Lista di Piacenza</a><a class="btn" href="https://wa.me/393290065098?text=Ciao%20Dario%2C%20vorrei%20iscrivermi%20alla%20lista%20WhatsApp%20di%20Ivrea%20per%20ricevere%20le%20date%20dei%20prossimi%20bagni%20sonori.%20Mi%20chiamo%20">Lista di Ivrea</a></div>
+          <p><b>Salva il mio numero in rubrica:</b> se non ce l'hai, WhatsApp non ti consegna i miei avvisi.</p>
+          <p><b>Puoi toglierti dalla lista in qualsiasi momento,</b> semplicemente scrivendomi. Gli altri iscritti non vedono il tuo numero.</p>
+        </div>
+      </div>
     </div>
   </div>
 </header>
@@ -86,7 +95,7 @@
       </div>
       <div>
         <a class="yt" href="https://youtu.be/EEDkwHWriX0" aria-label="Guarda su YouTube: Ritual Sound, flauto e ocarina">
-          <img src="media/dario.jpg" alt="Dario suona il flauto" loading="lazy">
+          <img src="media/video-flauto.jpg" alt="Dario suona un grande flauto di legno davanti al Gong" loading="lazy">
           <span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></span>
         </a>
         <p class="vcap">Ritual Sound, flauto e ocarina<span>Su YouTube</span></p>
@@ -113,7 +122,7 @@
       <div><svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 20c0-2 3-2 3 1 0 4-7 4-7-1 0-7 11-7 11 1 0 9-15 9-15-1C12 9 31 9 31 21c0 14-23 14-23-1C8 11 13 6 20 6"/></svg>
         <h3>Perché un bagno sonoro?</h3><p>Per noi di quest'epoca così mentale e legata ai dogmi della logica e della razionalità, ritengo di fondamentale importanza trovare momenti in cui concederci di accantonare la mente “pensante” (o più propriamente PENSATA da forme pensiero ereditate o sviluppate per sopravvivenza) per abbandonarci e lasciarci sorprendere da spazi intuitivi, slegati da aspettative, capaci di stravolgere la visione di noi in cui eravamo soliti riconoscerci, rivelandoci nuove identità o forse semplicemente una profonda, silenziosa partecipazione.</p></div>
       <div><svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="14"/><path d="M20 11v9l6 4"/></svg>
-        <h3>Quanto dura</h3><p>Circa un'ora, più uno spazio di condivisione volontaria alla fine. Ti aspetto un quarto d'ora prima: all'ora indicata si chiude la porta e partiamo.</p></div>
+        <h3>Quanto dura</h3><p>Circa un'ora di viaggio sonoro. Ci troviamo in genere da mezz'ora a un quarto d'ora prima di iniziare, per ambientarci, prendere posto e metterci a nostro agio. Alla fine apro sempre uno spazio di condivisione volontaria, in cui chi vuole può condividere impressioni o raccontarci qualcosa dell'esperienza vissuta. Tra tutto, circa un paio d'ore d'impegno.</p></div>
       <div><svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><path d="M6 13c9-3 19-3 28 0v15c-9 3-19 3-28 0z"/><path d="M6 13l3 3M34 13l-3 3M6 28l3-3M34 28l-3-3"/></svg>
         <h3>Cosa portare</h3><p>Un telo su cui stenderti (in molte sale i materassini ci sono già), un cuscino, una coperta e abiti comodi. Se vuoi, un oggetto, un amuleto o un cristallo da informare con le vibrazioni dei Gong.</p></div>
     </div>
@@ -122,9 +131,9 @@
 
 <section class="places" id="luoghi" aria-label="I luoghi">
   <div class="place"><img src="media/sala.jpg" alt="Dario suona il bansuri nella yurta tra i Gong" loading="lazy">
-    <div><p class="kick" style="color:var(--bronze)">In sala</p><h2>Immersi nelle vibrazioni</h2><p>Spazio Baobab · Ivrea</p><p>Centro CondiVivere · Castellamonte (TO)</p><p>Centro Yoga Anahata · Piacenza</p></div></div>
+    <div><p class="kick" style="color:var(--bronze)">In sala</p><h2>Immersi nelle vibrazioni</h2><p>Spazio Baobab · Ivrea</p><p>Centro CondiVivere · Castellamonte (TO)</p><p>Centro Yoga Anahata · Piacenza</p><p>Centro Okami Kumo · Colla di Netro (BI)</p></div></div>
   <div class="place"><img src="media/bosco.jpg" alt="Dario suona un grande Gong nel bosco" loading="lazy">
-    <div><p class="kick" style="color:var(--bronze)">Nel bosco</p><h2>Sotto gli alberi</h2><p>Bosco Bee</p><p>Centro Okami Kumo · Colla di Netro (BI)</p></div></div>
+    <div><p class="kick" style="color:var(--bronze)">Nel bosco</p><h2>Sotto gli alberi</h2><p>Bosco Bee · Vigolo Marchese (PC)</p><p>Pietra Perduca · Travo (PC)</p><p>Pozzo di Santa Cristina · Sardegna</p></div></div>
 </section>
 
 <section class="band faq" id="faq">
@@ -215,10 +224,10 @@
   /* Le date arrivano dal foglio Google "Ritual Sound – date bagni sonori".
      Sul sito pubblicato il foglio va condiviso in lettura; qui in anteprima si usano le date di esempio. */
   const SHEET_ID='';
-  /* copia delle date del foglio al 4 dicembre 2026 (in anteprima il foglio non si può leggere) */
+  /* copia delle date del foglio al 27 dicembre 2026 (in anteprima il foglio non si può leggere) */
   const SAMPLE = [
     {data:'2027-01-28',ora:'20:45',arrivo:'20:15',tipo:'sala',titolo:'Bagno di Gong',luogo:'Centro CondiVivere',citta:'Castellamonte (TO)',contributo:'25 €',visibile:'sì'},
-    {data:'2027-01-31',ora:'18:00',arrivo:'17:30',tipo:'sala',titolo:'Bagno di Gong',luogo:'Centro Yoga Anahata',citta:'Piacenza',contributo:'Offerta libera',visibile:'sì'}
+    {data:'2027-02-07',ora:'18:00',arrivo:'17:30',tipo:'sala',titolo:'Bagno di Gong',luogo:'Centro Yoga Anahata',citta:'Piacenza',contributo:'Offerta libera',visibile:'sì'}
   ];
   const TIPO = {sala:'In sala',bosco:'Nel bosco',speciale:'Evento speciale'};
   const WA = 'https://wa.me/393290065098?text=';
@@ -289,6 +298,15 @@
     .then(t=>{const rows=parseCSV(t);if(rows.length)show(rows,false)})
     .catch(()=>{});
 
+  /* tendina delle liste WhatsApp */
+  const ab=document.getElementById('avvisiBtn'),ax=document.getElementById('avvisi');
+  const apri=si=>{ax.hidden=!si;ab.setAttribute('aria-expanded',String(si));
+    if(si){const r=ax.getBoundingClientRect(),giu=r.bottom+16-innerHeight;
+      if(giu>0)scrollBy({top:Math.min(giu,ab.getBoundingClientRect().top-16),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}};
+  ab.addEventListener('click',()=>apri(ax.hidden));
+  document.addEventListener('click',e=>{if(!ax.hidden&&!e.target.closest('#liste'))apri(false);});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!ax.hidden){apri(false);ab.focus();}});
+
   /* sound switch */
   const v=document.getElementById('film'),b=document.getElementById('sound'),l=document.getElementById('soundLabel');
   v.muted=true;const p=v.play();if(p&&p.catch)p.catch(()=>{});
@@ -302,6 +320,7 @@
 </script>
 
 <script src="menu.js?v=358eedde"></script>
+<script src="video.js?v=2e7f416d"></script>
 <script>
 {
   const c=document.getElementById('cimv');
