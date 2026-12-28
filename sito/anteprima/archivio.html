@@ -187,7 +187,7 @@
   /* Servizio fotografico in sala (2017): non è un incontro, apre la galleria ma non compare tra le schede */
   const STUDIO={d:new Date(2017,0,1),soloAnno:true,tipo:'sala',titolo:'La sala dei Gong',luogo:'Sala dei Gong',
     testo:'Immagini di un servizio fotografico in sala, nel 2017: i Gong preparati, le candele accese, i tappetini in attesa. Il momento prima del viaggio, quando il suono non è ancora iniziato.',
-    foto:Array.from({length:9},(_,i)=>'sala-gong-2017-'+(i+1)+'.jpg').join(',')};
+    foto:'sala-gong-2017-1.jpg,sala-gong-2017-2.jpg,sala-gong-2017-3.jpg,sala-gong-2017-4.jpg,sala-gong-2017-6.jpg,sala-gong-2017-7.jpg,sala-gong-2017-8.jpg,sala-gong-2017-9.jpg'};
   function moments(){
     const box=document.getElementById('mstrip');box.textContent='';let n=0;
     [...ALL,STUDIO].forEach(e=>{
