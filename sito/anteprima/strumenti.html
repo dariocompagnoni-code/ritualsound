@@ -11,8 +11,22 @@
 .suona{display:grid;gap:clamp(20px,3vw,32px)}
 .suona .titolo{margin-bottom:.4em}
 .stanza{margin:0}
-.stanza svg{display:block;width:100%;aspect-ratio:4/3;border-radius:6px;background:#1b1713}
+.stanza>svg{display:block;width:100%;aspect-ratio:4/3;border-radius:6px;background:#1b1713}
 .stanza polygon{vector-effect:non-scaling-stroke;stroke-linejoin:round}
+/* invito alle cuffie: fascia sopra la foto, da computer dentro la parete vuota in alto a sinistra */
+.stanza{position:relative}
+.cuffie{display:flex;align-items:center;justify-content:center;gap:16px;padding:14px 20px;background:var(--night);color:#f1e7d6;border-radius:6px 6px 0 0}
+.segnocuffie{flex:none;width:60px;height:60px;fill:none;stroke:var(--bronze);stroke-width:2.6;stroke-linecap:round}
+.segnocuffie rect,.segnocuffie .cuore{fill:var(--bronze)}
+.segnocuffie .giro{stroke-width:1.6;animation:giro 3s ease-in-out infinite}
+.segnocuffie .giro+.giro{animation-delay:-.5s}
+@keyframes giro{50%{opacity:.3}}
+.cuffie b{display:block;font:400 25px/1.1 'Rozha One',Georgia,serif;color:var(--bronze)}
+.cuffie span span{display:block;margin-top:4px;font-size:15px;line-height:1.35}
+@media(max-width:1199px){.stanza>svg{border-radius:0 0 6px 6px}}
+@media(max-width:700px){.cuffie{border-radius:0;justify-content:flex-start;padding:14px max(5vw,20px)}}
+@media(min-width:1200px){.cuffie{position:absolute;top:0;left:0;gap:14px;padding:10px 20px 10px 14px;border-radius:6px 0 14px 0;max-width:52%;pointer-events:none}.segnocuffie{width:52px;height:52px}.cuffie b{font-size:23px}.cuffie span span{font-size:14px;margin-top:2px}}
+@media(prefers-reduced-motion:reduce){.segnocuffie .giro{animation:none}}
 .ins{cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent}
 .ins .tocco{fill:transparent;stroke:transparent;stroke-width:18px;pointer-events:all}
 .ins .scuro,.ins .oro{fill:none;pointer-events:none}
@@ -40,7 +54,7 @@
 @media(max-width:600px){.nomi{gap:8px;margin-top:0}.nomi button{padding:0 15px;font-size:16px}}
 @media(prefers-reduced-motion:reduce){.onda,.ins[aria-pressed=true] .oro{animation:none}}
 /* sul telefono la foto si stringe sugli strumenti e va da bordo a bordo */
-@media(max-width:700px){.stanza{margin-inline:calc(-1*max(5vw,20px))}.stanza svg{aspect-ratio:1/1.02;border-radius:0}.ins .oro{stroke-width:.55px}.ins .scuro{stroke-width:1.1px}}
+@media(max-width:700px){.stanza{margin-inline:calc(-1*max(5vw,20px))}.stanza>svg{aspect-ratio:1/1.02;border-radius:0}.ins .oro{stroke-width:.55px}.ins .scuro{stroke-width:1.1px}}
 </style>
 </head>
 <body>
@@ -84,6 +98,10 @@
       <p style="color:var(--soft)">Tocca gli strumenti a colori: ognuno suona per poco meno di un minuto, e i suoni si sommano. Lasciali risuonare insieme e crea il tuo piccolo bagno sonoro.</p>
     </div>
     <figure class="stanza">
+      <figcaption class="cuffie">
+        <svg class="segnocuffie" viewBox="0 0 64 64" aria-hidden="true"><path d="M9 40v-6a23 23 0 0 1 46 0v6"/><rect x="5" y="37" width="10" height="19" rx="4.5"/><rect x="49" y="37" width="10" height="19" rx="4.5"/><circle class="giro" cx="32" cy="42" r="12"/><circle class="giro" cx="32" cy="42" r="7.5"/><circle class="cuore" cx="32" cy="42" r="3"/></svg>
+        <span><b>Mettiti le cuffie</b><span>Senza, le vibrazioni profonde si perdono.</span></span>
+      </figcaption>
       <svg viewBox="0 0 2048 1536" preserveAspectRatio="xMidYMid slice" role="group" aria-label="I miei strumenti: in bianco e nero la sala, a colori quelli che si potranno suonare">
         <defs><mask id="asta" maskUnits="userSpaceOnUse" x="0" y="0" width="2048" height="1536"><rect width="2048" height="1536" fill="#fff"/><polygon points="1566,1130 1584,1130 1569,1340 1551,1340" fill="#000"/></mask></defs>
         <image href="media/strumenti-suona-7.jpg" width="2048" height="1536"/>
@@ -107,7 +125,6 @@
       </ul>
       <p class="avviso" id="avviso" role="status"></p>
       <div class="azioni"><button class="btn ghost" type="button" id="silenzio" disabled>Torna al silenzio</button><a class="btn" href="index.html#date">Vedi le prossime date</a></div>
-      <p style="color:var(--soft);margin:22px 0 0">Con le cuffie senti meglio le vibrazioni più profonde.</p>
     </div>
   </div>
 </section>
@@ -141,7 +158,7 @@
     fujara:'media/suoni/fujara.mp3?v=eee4b4',
     kalimba:'media/suoni/kalimba.mp3?v=22cd93'
   };
-  const svg=document.querySelector('.stanza svg'),ferma=document.getElementById('silenzio'),avviso=document.getElementById('avviso');
+  const svg=document.querySelector('.stanza>svg'),ferma=document.getElementById('silenzio'),avviso=document.getElementById('avviso');
   const attivi={},dati={},NS='http://www.w3.org/2000/svg';
   let ctx,uscita;
   const accendi=()=>{
