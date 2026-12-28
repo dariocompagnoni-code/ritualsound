@@ -111,7 +111,7 @@
     <h1 class="titolo" style="margin-bottom:.3em">I viaggi già percorsi</h1>
     <p style="color:#cdbfa8;max-width:36em">Ogni incontro lascia una traccia: un volantino, qualche immagine, il suono che ha attraversato la sala o il bosco. Qui le raccolgo, dalla più recente.</p>
     <div class="moments" id="moments" hidden>
-      <h2>Momenti dal cammino</h2>
+      <h2>Archivio fotografico</h2>
       <div class="mstrip" id="mstrip" tabindex="0" aria-label="Foto e video degli incontri, scorri di lato"></div>
     </div>
     <h2 class="titolo anote" id="anote"></h2>
@@ -190,7 +190,7 @@
     foto:Array.from({length:9},(_,i)=>'sala-gong-2017-'+(i+1)+'.jpg').join(',')};
   function moments(){
     const box=document.getElementById('mstrip');box.textContent='';let n=0;
-    [STUDIO,...ALL].forEach(e=>{
+    [...ALL,STUDIO].forEach(e=>{
       const when=e.soloAnno?String(e.d.getFullYear()):(e.full?e.d.getDate()+' ':'')+MONL[e.d.getMonth()]+' '+e.d.getFullYear();
       const add=(src,isClip)=>{const b=document.createElement('button');b.type='button';
         const im=document.createElement('img');im.src=isClip?src.replace(/\.mp4$/,'.jpg'):src;im.alt='';im.loading='lazy';b.appendChild(im);
