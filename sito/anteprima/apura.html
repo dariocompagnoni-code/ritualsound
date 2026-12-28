@@ -8,25 +8,29 @@
 <link rel="icon" href="../media/logo-160.png">
 <link rel="stylesheet" href="style.css?v=0df1520d">
 <style>
-/* sfondo blu notte: albero e cerchio di punti del logo, maschera, tamburi */
-.apura{background:#0a1024 url(../media/live/apura-sfondo-pc.webp) center top/max(1100px,100vw) auto repeat}
-@media(max-width:700px){.apura{background-image:url(../media/live/apura-sfondo-tel.webp);background-size:100vw auto}}
+/* un solo cielo stellato, lungo quanto tutta la pagina */
+/* i veli scuri, sfumati, tengono leggibili menu, testi piccoli e contatti */
+.apura{--cielo:url(media/live/apura-cielo-pc.webp);--velo:rgba(11,12,24,.42);background:linear-gradient(rgba(11,12,24,.6),transparent 110px) no-repeat,linear-gradient(transparent calc(100% - 640px),rgba(11,12,24,.72) calc(100% - 400px)) no-repeat,var(--cielo) center top/cover no-repeat #11121f}
+@media(max-width:500px){.apura{--cielo:url(media/live/apura-cielo-tel.webp)}}
+.apura .wrap>p:not(.abtn){width:fit-content;background:var(--velo);box-shadow:0 0 30px 14px var(--velo);border-radius:24px}
+.apura .center .wrap>p:not(.abtn){margin-inline:auto}
+.apura .btn.ghost{background:rgba(11,12,24,.6)}
 .apura .dark,.apura header.sub{background:transparent}
 .apura .dark::before{display:none}
-.apura .dark p:not(.kick),.apura .dark h1,.apura .dark h2{text-shadow:0 0 3px #0a1024,0 0 10px #0a1024,0 0 22px #0a1024}
-.apura .videos>div{background:#070b1a}
+.apura .dark p:not(.kick),.apura .dark h1,.apura .dark h2{text-shadow:0 0 3px #0b0c18,0 0 10px #0b0c18,0 0 22px #0b0c18}
+.apura .videos>div{background:#08080f}
 .ahero{padding-top:clamp(8px,2vw,24px)}
 .ahero h1{margin:0;line-height:0}
 .atitolo{width:min(820px,100%);height:auto;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(transparent,#000 14%,#000 84%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(transparent,#000 14%,#000 84%,transparent);mask-composite:intersect}
-.alogo{display:block;width:min(420px,88%);height:auto;margin:clamp(4px,1vw,12px) auto 26px;background:radial-gradient(closest-side,#0a1024 62%,transparent)}
-.atesto{text-wrap:balance;color:#cdbfa8;font-size:18px;max-width:34em;margin-inline:auto}
+.alogo{display:block;width:min(420px,88%);height:auto;margin:clamp(4px,1vw,12px) auto 26px;background:radial-gradient(closest-side,#0b0c18 62%,transparent)}
+.atesto{text-wrap:balance;color:#cdbfa8;font-size:18px;max-width:25em;margin-inline:auto}
 .abtn{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:26px}
 .apura .btn{text-shadow:none}
 .trio{display:block;width:100%;height:auto;border-radius:6px}
 .afoto{display:grid;gap:22px;margin-top:22px}
 .afoto img{display:block;width:100%;height:auto;border-radius:6px}
 .acred{margin:12px 0 0;color:#cdbfa8;font-size:14px}
-.years{background:rgba(10,16,36,.86);border-radius:8px;padding:28px 0;box-shadow:0 0 0 18px rgba(10,16,36,.86);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:40px 44px;margin-top:34px}
+.years{background:rgba(11,12,24,.78);border-radius:8px;padding:28px 0;box-shadow:0 0 0 18px rgba(11,12,24,.78);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:40px 44px;margin-top:34px}
 .years h3{font-size:46px;color:var(--bronze);margin-bottom:12px}
 .years ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--bronze)}
 .years li{display:flex;flex-direction:column;padding:12px 0;border-bottom:1px solid rgba(241,231,214,.2)}
