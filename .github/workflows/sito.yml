@@ -22,7 +22,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.online.outputs.page_url }}
+      url: ${{ steps.online.outputs.page_url || steps.riprova.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
       - id: pagine
@@ -39,6 +39,15 @@ jobs:
           path: sito
       - if: steps.date.outputs.pubblica == 'si'
         id: online
+        continue-on-error: true
+        uses: actions/deploy-pages@v5
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}
+      # a volte GitHub non trova subito il pacchetto appena caricato: si aspetta un po' e si riprova una volta
+      - if: steps.online.outcome == 'failure'
+        run: sleep 30
+      - if: steps.online.outcome == 'failure'
+        id: riprova
         uses: actions/deploy-pages@v5
         with:
           artifact_name: github-pages-${{ github.run_attempt }}
