@@ -40,6 +40,7 @@
   if(window.HTMLDialogElement)document.addEventListener('click',e=>{
     const a=e.target.closest('a.yt:not([data-fuori]),a[data-video]');
     if(!a||!nota(a.href)||e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;
+    if(diFb(a.href)&&matchMedia('(pointer:coarse)').matches)return;   // sui telefoni il lettore di Facebook resta nero: si va su Facebook
     e.preventDefault();apri(a);
   });
 }
